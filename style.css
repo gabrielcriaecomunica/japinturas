@@ -432,6 +432,16 @@ p {
   overflow: hidden;
 }
 
+.hero-photo-img {
+  width: 100%;
+  height: 100%;
+  min-height: 280px;
+  max-height: 520px;
+  object-fit: cover;
+  object-position: center bottom;
+  display: block;
+}
+
 .hero-photo-box {
   min-height: 280px;
   background-color: #151854;
@@ -732,6 +742,23 @@ p {
   overflow: hidden;
 }
 
+.tech-photo-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  max-height: 260px;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  background-color: #121650;
+}
+
+.tech-real-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
 .tech-photo {
   min-height: 200px;
   background-color: #121650;
@@ -829,6 +856,16 @@ p {
   height: 100%;
 }
 
+.comp-real-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+  user-select: none;
+  pointer-events: none;
+}
+
 .comp-box-after,
 .comp-box-before {
   width: 100%;
@@ -850,9 +887,8 @@ p {
 }
 
 .comp-before {
-  width: 50%; /* Controlado dinamicamente via JS */
-  overflow: hidden;
-  border-right: 2px solid var(--color-blue-royal);
+  width: 100%;
+  clip-path: polygon(0 0, 50% 0, 50% 100%, 0 100%);
   z-index: 2;
 }
 
@@ -864,15 +900,24 @@ p {
   padding: 4px 10px;
   border-radius: 2px;
   display: inline-block;
-  align-self: flex-start;
+  pointer-events: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
 }
 
 .badge-after {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 1;
   background-color: var(--color-blue-deep);
   color: var(--color-white);
 }
 
 .badge-before {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 4;
   background-color: var(--color-graphite);
   color: var(--color-white);
 }
@@ -1581,6 +1626,11 @@ p {
     grid-template-columns: 1.15fr 0.85fr;
     align-items: center;
     gap: 56px;
+  }
+
+  .hero-photo-img {
+    min-height: 440px;
+    height: 100%;
   }
 
   .hero-photo-box {

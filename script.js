@@ -71,6 +71,11 @@ document.addEventListener('DOMContentLoaded', () => {
       if (previewImg) {
         previewImg.src = imgSrc;
         previewImg.alt = photo;
+        if (num === '1') {
+          previewImg.removeAttribute('data-provisoria');
+        } else {
+          previewImg.setAttribute('data-provisoria', 'true');
+        }
       }
       if (previewCode) previewCode.textContent = num.padStart(2, '0');
       if (previewFigure) previewFigure.style.display = 'block';
@@ -145,7 +150,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function setSliderPosition(percentage) {
     const clamped = Math.max(0, Math.min(100, percentage));
-    if (beforeLayer) beforeLayer.style.width = clamped + '%';
+    if (beforeLayer) {
+      beforeLayer.style.clipPath = `polygon(0 0, ${clamped}% 0, ${clamped}% 100%, 0 100%)`;
+    }
     if (sliderHandle) sliderHandle.style.left = clamped + '%';
     if (sliderRange) sliderRange.value = clamped;
   }
@@ -186,6 +193,9 @@ document.addEventListener('DOMContentLoaded', () => {
         setSliderPosition(parseFloat(e.target.value));
       });
     }
+
+    // Inicializa posicao em 50%
+    setSliderPosition(50);
   }
 
   /* Abas do Comparador de Obras */
@@ -199,22 +209,31 @@ document.addEventListener('DOMContentLoaded', () => {
     'work-1': {
       before: 'Foto: fachada com descascamento, fungos e trincas de dilatação',
       after: 'Foto: fachada totalmente restaurada, impermeabilizada e pintada',
-      location: 'Obra 01: Edifício residencial no litoral de SC',
-      worktype: 'Tratamento de trincas, selador acrílico e pintura airless'
+      location: 'Obra 01: Edifício residencial',
+      worktype: 'Tratamento de trincas, selador acrílico e pintura airless',
+      beforeImg: 'assets/fotos/obra-antes.webp',
+      afterImg: 'assets/fotos/obra-depois.webp'
     },
     'work-2': {
       before: 'Foto: living residencial com paredes descoloridas e manchas',
       after: 'Foto: acabamento liso e aveludado com massa corrida e tinta fosca',
-      location: 'Obra 02: Residência de alto padrão em Itapema',
-      worktype: 'Lixamento Mirka sem pó, isolamento total e pintura de interiores'
+      location: 'Obra 02: Residência de alto padrão',
+      worktype: 'Lixamento Mirka sem pó, isolamento total e pintura de interiores',
+      beforeImg: 'assets/fotos/obra-antes.webp',
+      afterImg: 'assets/fotos/obra-depois.webp'
     },
     'work-3': {
       before: 'Foto: parede em alvenaria crua com imperfeições visíveis',
       after: 'Foto: parede decorativa com cimento queimado fosco e hidrorrepelente',
-      location: 'Obra 03: Espaço corporativo em Itajaí',
-      worktype: 'Aplicação técnica de cimento queimado e selador de proteção'
+      location: 'Obra 03: Espaço corporativo',
+      worktype: 'Aplicação técnica de cimento queimado e selador de proteção',
+      beforeImg: 'assets/fotos/obra-antes.webp',
+      afterImg: 'assets/fotos/obra-depois.webp'
     }
   };
+
+  const compImgBefore = document.getElementById('comp-img-before');
+  const compImgAfter = document.getElementById('comp-img-after');
 
   tabButtons.forEach(btn => {
     btn.addEventListener('click', () => {
@@ -234,6 +253,8 @@ document.addEventListener('DOMContentLoaded', () => {
       if (afterCaption) afterCaption.textContent = data.after;
       if (compLocation) compLocation.textContent = data.location;
       if (compWorktype) compWorktype.textContent = data.worktype;
+      if (compImgBefore && data.beforeImg) compImgBefore.src = data.beforeImg;
+      if (compImgAfter && data.afterImg) compImgAfter.src = data.afterImg;
 
       // Reseta para 50% para permitir comparacao imediata
       setSliderPosition(50);
