@@ -1367,45 +1367,51 @@ p {
   font-weight: 500;
 }
 
-/* 16. Botao Flutuante de WhatsApp (Azul Royal estrito, quadrado com cantos levemente arredondados) */
+/* 16. Botao Flutuante de WhatsApp (Azul Royal estrito, cantos levemente arredondados) */
 .floating-wa-btn {
   position: fixed;
   bottom: 24px;
   right: 20px;
-  width: 54px;
-  height: 54px;
+  min-width: 82px;
+  height: 64px;
+  padding: 8px 10px;
   background-color: var(--color-blue-royal);
   color: var(--color-white);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 6px; /* Quadrado com cantos levemente arredondados */
-  box-shadow: 0 4px 16px rgba(11, 13, 74, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 8px; /* Cantos levemente arredondados */
+  box-shadow: 0 6px 20px rgba(11, 13, 74, 0.4);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 2px;
+  gap: 5px;
   z-index: 990;
-  transition: transform var(--transition-fast), background-color var(--transition-fast);
+  text-decoration: none;
+  transition: transform var(--transition-fast), background-color var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .floating-wa-btn:hover {
   background-color: var(--color-blue-deep);
   transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(11, 13, 74, 0.5);
 }
 
 .wa-icon-svg {
-  width: 22px;
-  height: 22px;
+  width: 24px;
+  height: 24px;
+  display: block;
 }
 
 .floating-wa-text {
   font-family: var(--font-title);
-  font-size: 0.5625rem;
+  font-size: 0.625rem;
   font-weight: 700;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--color-white);
   line-height: 1;
+  text-align: center;
+  white-space: nowrap;
 }
 
 /* 17. Animacoes discretas com fade e deslocamento de 8px */
