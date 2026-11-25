@@ -3,21 +3,27 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>JA Pinturas | Pintura e restauração de fachadas no litoral de SC</title>
-  <meta name="description" content="Pintura e acabamento técnico com lixamento sem pó, pintura airless e massa mecanizada. Restauração de fachadas e prédios no litoral catarinense. Peça seu orçamento.">
+  <title>JA Pinturas | Pintura e restauração de fachadas no Litoral e Vale do Itajaí</title>
+  <meta name="description" content="Pintura e acabamento técnico com lixamento sem pó, pintura airless e massa mecanizada. Restauração de fachadas e prédios no Litoral e no Vale do Itajaí, SC. Peça seu orçamento.">
   <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://japinturas.com.br/">
+  <link rel="canonical" href="https://japinturas.vercel.app/">
 
-  <!-- Open Graph / Redes Sociais -->
+  <!-- Open Graph / Meta / WhatsApp / Instagram -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://japinturas.vercel.app/">
-  <meta property="og:title" content="JA Pinturas | Pintura e restauração de fachadas no litoral de SC">
-  <meta property="og:description" content="Pintura e acabamento técnico com lixamento sem pó, pintura airless e massa mecanizada. Restauração de fachadas e prédios no litoral catarinense. Peça seu orçamento.">
-  <meta property="og:image" content="https://japinturas.vercel.app/assets/og-image.jpg">
+  <meta property="og:title" content="JA Pinturas | Pintura e restauração de fachadas no Litoral e Vale do Itajaí">
+  <meta property="og:description" content="Pintura e acabamento técnico com lixamento sem pó, pintura airless e massa mecanizada. Restauração de fachadas e prédios no Litoral e no Vale do Itajaí, SC. Peça seu orçamento.">
+  <meta property="og:image" content="/assets/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:locale" content="pt_BR">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="JA Pinturas | Pintura e restauração de fachadas no Litoral e Vale do Itajaí">
+  <meta name="twitter:description" content="Pintura e acabamento técnico com lixamento sem pó, pintura airless e massa mecanizada. Restauração de fachadas e prédios no Litoral e no Vale do Itajaí, SC. Peça seu orçamento.">
+  <meta name="twitter:image" content="/assets/og-image.jpg">
 
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="assets/logo-ja-symbol.svg">
@@ -30,17 +36,41 @@
   <!-- Estilos da Pagina -->
   <link rel="stylesheet" href="style.css">
 
-  <!--
-  =======================================================
-  ESPACO PARA TAGS DE MONITORAMENTO E MIDIA PAGA
-  =======================================================
-  [GOOGLE TAG / GA4 / GTM]
-  <!-- Insira aqui a tag do Google (Google Tag Manager ou gtag.js) -->
+  <!-- Configuracao de Monitoramento: Meta Pixel e Google Analytics 4 (GA4) -->
+  <script>
+    const META_PIXEL_ID = "COLOCAR_ID_AQUI";
+    const GA4_ID = "COLOCAR_ID_AQUI";
 
-  [META PIXEL]
-  <!-- Insira aqui o codigo do Pixel da Meta para mensuracao de anuncios -->
-  =======================================================
-  -->
+    // Google tag (gtag.js)
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ dataLayer.push(arguments); }
+    window.gtag = gtag;
+
+    if (GA4_ID && GA4_ID !== "COLOCAR_ID_AQUI") {
+      const gaScript = document.createElement("script");
+      gaScript.async = true;
+      gaScript.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(GA4_ID);
+      document.head.appendChild(gaScript);
+      gtag("js", new Date());
+      gtag("config", GA4_ID);
+    }
+
+    // Meta Pixel
+    if (META_PIXEL_ID && META_PIXEL_ID !== "COLOCAR_ID_AQUI") {
+      !function(f,b,e,v,n,t,s)
+      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+      n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t,s)}(window, document,'script',
+      'https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', META_PIXEL_ID);
+      fbq('track', 'PageView');
+    } else {
+      window.fbq = window.fbq || function() {};
+    }
+  </script>
 
   <!-- Schema.org LocalBusiness estruturado -->
   <script type="application/ld+json">
@@ -48,22 +78,34 @@
     "@context": "https://schema.org",
     "@type": "HomeAndConstructionBusiness",
     "name": "JA Pinturas",
-    "image": "https://japinturas.com.br/assets/logo-ja.svg",
-    "description": "Empresa de pintura e acabamento técnico especializada em restauração de fachadas, pintura airless, massa mecanizada e lixamento sem pó no litoral de Santa Catarina.",
+    "image": "https://japinturas.vercel.app/assets/og-image.jpg",
+    "description": "Empresa de pintura e acabamento técnico especializada em restauração de fachadas, pintura airless, massa mecanizada e lixamento sem pó no Litoral e Vale do Itajaí, Santa Catarina.",
     "telephone": "+5547992287236",
-    "url": "https://japinturas.com.br",
+    "url": "https://japinturas.vercel.app",
     "priceRange": "$$",
     "address": {
       "@type": "PostalAddress",
-      "addressLocality": "[CIDADE BASE DO CLIENTE]",
+      "addressLocality": "Itajaí",
       "addressRegion": "SC",
       "addressCountry": "BR"
     },
     "geo": {
       "@type": "GeoCoordinates",
-      "latitude": "-26.9926",
-      "longitude": "-48.6353"
+      "latitude": "-26.9078",
+      "longitude": "-48.6619"
     },
+    "areaServed": [
+      { "@type": "City", "name": "Itajaí" },
+      { "@type": "City", "name": "Balneário Camboriú" },
+      { "@type": "City", "name": "Navegantes" },
+      { "@type": "City", "name": "Penha" },
+      { "@type": "City", "name": "Piçarras" },
+      { "@type": "City", "name": "Itapema" },
+      { "@type": "City", "name": "Porto Belo" },
+      { "@type": "City", "name": "Bombinhas" },
+      { "@type": "City", "name": "Blumenau" },
+      { "@type": "City", "name": "Brusque" }
+    ],
     "openingHoursSpecification": [
       {
         "@type": "OpeningHoursSpecification",
@@ -99,7 +141,7 @@
           <a href="https://wa.me/5547992287236?text=Olá!%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20orçamento%20para%20minha%20obra." target="_blank" rel="noopener" class="btn btn-primary btn-block">
             Pedir orçamento pelo WhatsApp
           </a>
-          <p class="mobile-contact-info">Litoral de Santa Catarina · (47) 99228-7236</p>
+          <p class="mobile-contact-info">Litoral e Vale do Itajaí · (47) 99228-7236</p>
         </div>
       </nav>
 
@@ -121,7 +163,7 @@
       <div class="container hero-container">
         <div class="hero-content">
           <div class="section-filet"></div>
-          <p class="section-label">PINTURA E ACABAMENTO TÉCNICO · LITORAL DE SC</p>
+          <p class="section-label label-white">PINTURA E ACABAMENTO TÉCNICO · LITORAL E VALE DO ITAJAÍ</p>
           <h1 class="hero-title">Obra limpa, prazo cumprido e acabamento de alto padrão.</h1>
           <p class="hero-subtitle">
             Pintamos e restauramos prédios, casas e comércios com equipamentos profissionais que a maioria do mercado não usa: lixamento sem pó, pintura airless e massa aplicada por máquina.
@@ -138,15 +180,15 @@
 
           <!-- Faixa com tres dados curtos -->
           <div class="hero-metrics-strip">
-            <div class="hero-metric-item">
-              <span class="metric-value">[ANOS]</span>
+            <div class="hero-metric-item" id="metric-anos" style="display: none;">
+              <span class="metric-value" id="val-anos"></span>
               <span class="metric-caption">anos de mercado</span>
             </div>
-            <div class="hero-metric-item">
-              <span class="metric-value">[NÚMERO]</span>
+            <div class="hero-metric-item" id="metric-obras" style="display: none;">
+              <span class="metric-value" id="val-obras"></span>
               <span class="metric-caption">obras entregues</span>
             </div>
-            <div class="hero-metric-item">
+            <div class="hero-metric-item" id="metric-nr35">
               <span class="metric-value">NR-35</span>
               <span class="metric-caption">equipe habilitada</span>
             </div>
@@ -183,7 +225,7 @@
               </div>
 
               <!-- Servico 01 -->
-              <article class="service-row is-active is-open" data-service="1" data-photo="Foto: restauração e pintura de fachada predial concluída no litoral de SC" data-detail="Tratamento preventivo contra maresia, recuperação de fissuras e acabamento elástico de longa duração." data-img="assets/fotos/restauracao-edificios.jpg?v=2">
+              <article class="service-row is-active is-open" data-service="1" data-photo="Restauração e pintura de fachada predial concluída em SC" data-detail="Tratamento preventivo contra maresia, recuperação de fissuras e acabamento elástico de longa duração." data-img="assets/fotos/restauracao-edificios.jpg?v=2">
                 <div class="service-row-summary" tabindex="0" role="button" aria-expanded="true">
                   <span class="service-number">01</span>
                   <div class="service-meta">
@@ -200,8 +242,7 @@
                   <div class="service-ideal-tag">IDEAL PARA CONDOMÍNIOS E SÍNDICOS</div>
                   <div class="service-mobile-photo">
                     <figure class="service-real-photo-wrap">
-                      <img src="assets/fotos/restauracao-edificios.jpg?v=2" alt="Fachada de edifício residencial restaurada e pintada pela equipe JA Pinturas no litoral de SC" class="service-real-img" loading="eager" width="633" height="1024">
-                      <figcaption class="photo-editorial-caption">Foto: restauração e pintura de fachada predial concluída no litoral de SC</figcaption>
+                      <img src="assets/fotos/restauracao-edificios.jpg?v=2" alt="Fachada de edifício residencial restaurada e pintada pela equipe JA Pinturas em SC" class="service-real-img" loading="eager" width="633" height="1024">
                     </figure>
                   </div>
                   <a href="https://wa.me/5547992287236?text=Olá!%20Vim%20pelo%20site%20e%20quero%20um%20orçamento%20de%20Restauração%20de%20edifícios." target="_blank" rel="noopener" class="service-action-link">
@@ -211,7 +252,7 @@
               </article>
 
               <!-- Servico 02 -->
-              <article class="service-row" data-service="2" data-photo="Foto: aplicação de tinta em fachada por equipamento airless de alta pressão" data-detail="Filme uniforme de tinta sem marcas de rolo, velocidade até 4x superior e economia real de insumos." data-img="assets/fotos/servico-airless.webp">
+              <article class="service-row" data-service="2" data-photo="Aplicação de tinta em fachada por equipamento airless de alta pressão" data-detail="Filme uniforme de tinta sem marcas de rolo, velocidade até 4x superior e economia real de insumos." data-img="assets/fotos/servico-airless.webp">
                 <div class="service-row-summary" tabindex="0" role="button" aria-expanded="false">
                   <span class="service-number">02</span>
                   <div class="service-meta">
@@ -229,7 +270,6 @@
                   <div class="service-mobile-photo">
                     <figure class="service-real-photo-wrap">
                       <img src="assets/fotos/servico-airless.webp" alt="Profissional aplicando tinta com pistola airless em parede externa grande" class="service-real-img" loading="lazy" width="800" height="600" data-provisoria="true">
-                      <figcaption class="photo-editorial-caption">Foto: aplicação de tinta em fachada por equipamento airless de alta pressão</figcaption>
                     </figure>
                   </div>
                   <a href="https://wa.me/5547992287236?text=Olá!%20Vim%20pelo%20site%20e%20quero%20um%20orçamento%20de%20Pintura%20airless." target="_blank" rel="noopener" class="service-action-link">
@@ -239,7 +279,7 @@
               </article>
 
               <!-- Servico 03 -->
-              <article class="service-row" data-service="3" data-photo="Foto: projeção de massa corrida mecanizada em paredes internas de grande porte" data-detail="Aplicação regular de massa niveladora para posterior lixamento técnico livre de poeira." data-img="assets/fotos/servico-massa-mecanizada.webp">
+              <article class="service-row" data-service="3" data-photo="Projeção de massa corrida mecanizada em paredes internas de grande porte" data-detail="Aplicação regular de massa niveladora para posterior lixamento técnico livre de poeira." data-img="assets/fotos/servico-massa-mecanizada.webp">
                 <div class="service-row-summary" tabindex="0" role="button" aria-expanded="false">
                   <span class="service-number">03</span>
                   <div class="service-meta">
@@ -257,7 +297,6 @@
                   <div class="service-mobile-photo">
                     <figure class="service-real-photo-wrap">
                       <img src="assets/fotos/servico-massa-mecanizada.webp" alt="Aplicação de massa corrida com máquina e mangueira em parede interna ampla" class="service-real-img" loading="lazy" width="800" height="600" data-provisoria="true">
-                      <figcaption class="photo-editorial-caption">Foto: projeção de massa corrida mecanizada em paredes internas de grande porte</figcaption>
                     </figure>
                   </div>
                   <a href="https://wa.me/5547992287236?text=Olá!%20Vim%20pelo%20site%20e%20quero%20um%20orçamento%20de%20Massa%20corrida%20mecanizada." target="_blank" rel="noopener" class="service-action-link">
@@ -275,7 +314,7 @@
               </div>
 
               <!-- Servico 04 -->
-              <article class="service-row" data-service="4" data-photo="Foto: detalhe de textura projetada com acabamento regular e hidrorrepelente" data-detail="Camada protetora texturizada resistente ao impacto climático e intempéries do litoral." data-img="assets/fotos/servico-textura-projetada.webp">
+              <article class="service-row" data-service="4" data-photo="Detalhe de textura projetada com acabamento regular e hidrorrepelente" data-detail="Camada protetora texturizada resistente ao impacto climático e intempéries do litoral." data-img="assets/fotos/servico-textura-projetada.webp">
                 <div class="service-row-summary" tabindex="0" role="button" aria-expanded="false">
                   <span class="service-number">04</span>
                   <div class="service-meta">
@@ -293,7 +332,6 @@
                   <div class="service-mobile-photo">
                     <figure class="service-real-photo-wrap">
                       <img src="assets/fotos/servico-textura-projetada.webp" alt="Close de textura projetada em parede externa com relevo uniforme e luz lateral" class="service-real-img" loading="lazy" width="800" height="600" data-provisoria="true">
-                      <figcaption class="photo-editorial-caption">Foto: detalhe de textura projetada com acabamento regular e hidrorrepelente</figcaption>
                     </figure>
                   </div>
                   <a href="https://wa.me/5547992287236?text=Olá!%20Vim%20pelo%20site%20e%20quero%20um%20orçamento%20de%20Textura%20projetada." target="_blank" rel="noopener" class="service-action-link">
@@ -303,7 +341,7 @@
               </article>
 
               <!-- Servico 05 -->
-              <article class="service-row" data-service="5" data-photo="Foto: parede de sala com acabamento técnico em cimento queimado fosco" data-detail="Estética monolítica artesanal com selamento contra manchas e acabamento aveludado." data-img="assets/fotos/servico-cimento-queimado.webp">
+              <article class="service-row" data-service="5" data-photo="Parede de sala com acabamento técnico em cimento queimado fosco" data-detail="Estética monolítica artesanal com selamento contra manchas e acabamento aveludado." data-img="assets/fotos/servico-cimento-queimado.webp">
                 <div class="service-row-summary" tabindex="0" role="button" aria-expanded="false">
                   <span class="service-number">05</span>
                   <div class="service-meta">
@@ -321,7 +359,6 @@
                   <div class="service-mobile-photo">
                     <figure class="service-real-photo-wrap">
                       <img src="assets/fotos/servico-cimento-queimado.webp" alt="Sala residencial contemporânea com parede de cimento queimado fosco e móveis neutros" class="service-real-img" loading="lazy" width="800" height="600" data-provisoria="true">
-                      <figcaption class="photo-editorial-caption">Foto: parede de sala com acabamento técnico em cimento queimado fosco</figcaption>
                     </figure>
                   </div>
                   <a href="https://wa.me/5547992287236?text=Olá!%20Vim%20pelo%20site%20e%20quero%20um%20orçamento%20de%20Cimento%20queimado." target="_blank" rel="noopener" class="service-action-link">
@@ -331,7 +368,7 @@
               </article>
 
               <!-- Servico 06 -->
-              <article class="service-row" data-service="6" data-photo="Foto: lixadeira orbital Mirka conectada ao aspirador industrial durante preparação" data-detail="Sem dispersão de pó em móveis, aparelhos de ar-condicionado ou eletrônicos no imóvel." data-img="assets/fotos/servico-mirka-zero-po.webp">
+              <article class="service-row" data-service="6" data-photo="Lixadeira orbital Mirka conectada ao aspirador industrial durante preparação" data-detail="Sem dispersão de pó em móveis, aparelhos de ar-condicionado ou eletrônicos no imóvel." data-img="assets/fotos/servico-mirka-zero-po.webp">
                 <div class="service-row-summary" tabindex="0" role="button" aria-expanded="false">
                   <span class="service-number">06</span>
                   <div class="service-meta">
@@ -349,7 +386,6 @@
                   <div class="service-mobile-photo">
                     <figure class="service-real-photo-wrap">
                       <img src="assets/fotos/servico-mirka-zero-po.webp" alt="Profissional lixando parede interna com lixadeira orbital conectada ao aspirador e ambiente limpo" class="service-real-img" loading="lazy" width="800" height="600" data-provisoria="true">
-                      <figcaption class="photo-editorial-caption">Foto: lixadeira orbital Mirka conectada ao aspirador industrial durante preparação</figcaption>
                     </figure>
                   </div>
                   <a href="https://wa.me/5547992287236?text=Olá!%20Vim%20pelo%20site%20e%20quero%20um%20orçamento%20de%20Lixamento%20Mirka%20zero%20pó." target="_blank" rel="noopener" class="service-action-link">
@@ -366,15 +402,13 @@
               <div class="preview-box">
                 <div class="preview-media-container" id="preview-media-container">
                   <figure class="service-real-photo-wrap" id="preview-figure">
-                    <img src="assets/fotos/restauracao-edificios.jpg?v=2" alt="Restauração e pintura de fachada predial concluída" class="preview-real-img" id="preview-img" width="633" height="1024">
+                    <img src="assets/fotos/restauracao-edificios.jpg?v=2" alt="Restauração e pintura de fachada predial concluída em SC" class="preview-real-img" id="preview-img" width="633" height="1024">
                     <span class="preview-service-code" id="preview-code">01</span>
                   </figure>
                   <div class="photo-placeholder preview-image-placeholder" id="preview-placeholder" style="display: none;">
                     <span class="preview-service-code" id="placeholder-code">01</span>
-                    <p class="placeholder-caption" id="preview-caption">Foto: restauração e pintura de fachada predial concluída no litoral de SC</p>
                   </div>
                 </div>
-                <figcaption class="photo-editorial-caption" id="preview-editorial-caption">Foto: restauração e pintura de fachada predial concluída no litoral de SC</figcaption>
                 <div class="preview-caption-block">
                   <span class="preview-note-title">DETALHE OPERACIONAL</span>
                   <p class="preview-note-text" id="preview-note">Tratamento preventivo contra maresia, recuperação de fissuras e acabamento elástico de longa duração.</p>
@@ -495,7 +529,7 @@
 
           <!-- Legenda editorial da obra exibida -->
           <div class="comparison-caption-footer">
-            <span class="comparison-location" id="comp-location">Obra 01: Edifício residencial</span>
+            <span class="comparison-location" id="comp-location">Obra 01: Edifício residencial em SC</span>
             <span class="comparison-worktype" id="comp-worktype">Tratamento de trincas, selador acrílico e pintura airless</span>
           </div>
         </div>
@@ -640,7 +674,7 @@
             <div class="step-content">
               <h3 class="step-title">Visita técnica e medição</h3>
               <p class="step-desc">
-                Vamos até o imóvel no litoral catarinense para inspecionar superfícies, umidade, trincas e logística.
+                Vamos até o imóvel na sua cidade para inspecionar superfícies, umidade, trincas e logística.
               </p>
             </div>
           </div>
@@ -677,71 +711,35 @@
           <div class="section-filet"></div>
           <p class="section-label">06 · CONFIANÇA</p>
           <h2 class="section-title">Segurança técnica e compromisso formal.</h2>
-          <p class="section-intro">
-            Avaliações de quem acompanhou nossas entregas no litoral e atestou nosso respeito a prazos e ambientes.
+          <p class="section-intro" id="trust-intro">
+            Empresa estruturada para obras de qualquer porte, com segurança e compromisso formal.
           </p>
         </div>
 
-        <!-- Grade de Depoimentos (Placeholders para 3 depoimentos) -->
-        <div class="testimonials-editorial-grid">
-          <div class="testimonial-card">
-            <p class="testimonial-quote">
-              "[Espaço para depoimento do cliente 01 sobre a qualidade técnica da restauração de fachada, pontualidade no prazo e segurança da equipe durante a execução no condomínio.]"
-            </p>
-            <div class="testimonial-meta">
-              <strong class="testimonial-name">[Nome do Cliente 01]</strong>
-              <span class="testimonial-role">[Síndico / Condomínio Residencial] · [Cidade - SC]</span>
-            </div>
-          </div>
-
-          <div class="testimonial-card">
-            <p class="testimonial-quote">
-              "[Espaço para depoimento do cliente 02 destacando a ausência de poeira pelo lixamento Mirka e o cuidado com a proteção de móveis e rodapés dentro do apartamento.]"
-            </p>
-            <div class="testimonial-meta">
-              <strong class="testimonial-name">[Nome do Cliente 02]</strong>
-              <span class="testimonial-role">[Proprietário Residencial] · [Cidade - SC]</span>
-            </div>
-          </div>
-
-          <div class="testimonial-card">
-            <div class="testimonial-quote">
-              "[Espaço para depoimento do cliente 03 sobre a produtividade e acabamento da pintura airless e aplicação de massa mecanizada em obra comercial.]"
-            </div>
-            <div class="testimonial-meta">
-              <strong class="testimonial-name">[Nome do Cliente 03]</strong>
-              <span class="testimonial-role">[Engenheiro / Construtora parceira] · [Cidade - SC]</span>
-            </div>
-          </div>
+        <!-- Grade de Depoimentos (Oculto se vazio na configuracao) -->
+        <div class="testimonials-editorial-grid" id="depoimentos-grid" style="display: none;">
         </div>
 
-        <!-- Marcas / Condominios atendidos -->
-        <div class="partners-block">
+        <!-- Marcas / Condominios atendidos (Oculto se vazio na configuracao) -->
+        <div class="partners-block" id="parceiros-block" style="display: none;">
           <p class="partners-label">CONDOMÍNIOS E PARCEIROS ATENDIDOS</p>
-          <div class="partners-list">
-            <span class="partner-item">[Condomínio ou Construtora 01]</span>
-            <span class="partner-separator">·</span>
-            <span class="partner-item">[Condomínio ou Construtora 02]</span>
-            <span class="partner-separator">·</span>
-            <span class="partner-item">[Condomínio ou Construtora 03]</span>
-            <span class="partner-separator">·</span>
-            <span class="partner-item">[Condomínio ou Construtora 04]</span>
+          <div class="partners-list" id="parceiros-list">
           </div>
         </div>
 
         <!-- Faixa de Certificacoes e Dados Oficiais -->
         <div class="compliance-strip">
-          <div class="compliance-item">
+          <div class="compliance-item" id="compliance-cnpj" style="display: none;">
             <span class="compliance-caption">REGULARIDADE FISCAL</span>
-            <strong class="compliance-data">CNPJ [preencher]</strong>
+            <strong class="compliance-data" id="compliance-cnpj-val"></strong>
           </div>
-          <div class="compliance-divider"></div>
-          <div class="compliance-item">
+          <div class="compliance-divider" id="compliance-divider-1" style="display: none;"></div>
+          <div class="compliance-item" id="compliance-garantia" style="display: none;">
             <span class="compliance-caption">TERMO FORMAL</span>
-            <strong class="compliance-data">Garantia de [preencher]</strong>
+            <strong class="compliance-data" id="compliance-garantia-val"></strong>
           </div>
-          <div class="compliance-divider"></div>
-          <div class="compliance-item">
+          <div class="compliance-divider" id="compliance-divider-2" style="display: none;"></div>
+          <div class="compliance-item" id="compliance-nr">
             <span class="compliance-caption">SEGURANÇA DO TRABALHO</span>
             <strong class="compliance-data">Seguro e equipe com NR-35 e NR-18</strong>
           </div>
@@ -756,19 +754,27 @@
           <div class="coverage-header">
             <div class="section-filet"></div>
             <p class="section-label">07 · COBERTURA</p>
-            <h2 class="section-title">Atendemos o litoral catarinense.</h2>
+            <h2 class="section-title">Atendemos o Litoral e o Vale do Itajaí.</h2>
             <p class="coverage-text">
-              Nossa base operacional desloca equipes e maquinário para obras residenciais, prediais e comerciais nas principais cidades da faixa litorânea de Santa Catarina:
+              Nossa equipe leva maquinário e mão de obra técnica para obras residenciais, prediais e comerciais nestas cidades e região:
             </p>
           </div>
 
           <div class="coverage-cities-block">
-            <!-- Placeholder das cidades atendidas -->
-            <p class="cities-list-text">
-              [Cidades atendidas: Balneário Camboriú, Itajaí, Itapema, Navegantes, Porto Belo, Bombinhas, Penha, Piçarras, Joinville e Florianópolis]
-            </p>
+            <div class="cities-chips-grid">
+              <span class="city-chip">Itajaí</span>
+              <span class="city-chip">Balneário Camboriú</span>
+              <span class="city-chip">Navegantes</span>
+              <span class="city-chip">Penha</span>
+              <span class="city-chip">Piçarras</span>
+              <span class="city-chip">Itapema</span>
+              <span class="city-chip">Porto Belo</span>
+              <span class="city-chip">Bombinhas</span>
+              <span class="city-chip">Blumenau</span>
+              <span class="city-chip">Brusque</span>
+            </div>
             <p class="cities-note">
-              Seu imóvel está em outra localidade do litoral de SC? Consulte nossa equipe sobre disponibilidade de logística técnica.
+              Sua obra fica em outra cidade da região? Fale com a gente e consultamos a disponibilidade.
             </p>
           </div>
         </div>
@@ -808,7 +814,7 @@
             <img src="assets/logo-ja.svg" alt="JA Pinturas" class="footer-logo" width="140" height="38">
           </a>
           <p class="footer-tagline">
-            Pintura e acabamento técnico no litoral de Santa Catarina. Obras prediais, comerciais e residenciais com maquinário profissional.
+            Pintura e acabamento técnico no Litoral e Vale do Itajaí, SC. Obras prediais, comerciais e residenciais com maquinário profissional.
           </p>
         </div>
 
@@ -833,8 +839,8 @@
         <div class="footer-legal-col">
           <span class="footer-heading">DADOS DA EMPRESA</span>
           <ul class="footer-legal-list">
-            <li>CNPJ: [preencher]</li>
-            <li>Região: [cidades atendidas] · SC</li>
+            <li id="footer-cnpj" style="display: none;"></li>
+            <li>Região: Litoral e Vale do Itajaí · SC</li>
             <li>Equipe treinada NR-35 e NR-18</li>
           </ul>
         </div>

@@ -1,13 +1,139 @@
 /**
  * JA Pinturas - Script Principal
  * Funcionalidades:
+ * 0. Configuracao global (SITE_CONFIG) e ocultacao automatica de dados vazios
  * 1. Menu mobile em tela cheia com bloqueio de scroll
- * 2. Acordeao de servicos no celular e preview dinâmico no desktop
+ * 2. Acordeao de servicos no celular e preview dinamico no desktop
  * 3. Comparador interativo de antes e depois com suporte a touch e drag
  * 4. Animacoes de scroll discretas com IntersectionObserver
+ * 5. Rastreamento delegado de cliques no WhatsApp (Meta Pixel e GA4)
  */
 
+/**
+ * CONFIGURACAO EDITAVEL DO SITE
+ * Preencha os campos abaixo conforme os dados oficiais da empresa.
+ * Se deixados vazios ("" ou []), os blocos correspondentes serao automaticamente
+ * ocultados (display: none), sem deixar espacos vazios na pagina.
+ */
+const SITE_CONFIG = {
+  anosDeMercado: "", // Exemplo: "10"
+  obrasEntregues: "", // Exemplo: "200+"
+  depoimentos: [], // Lista de depoimentos: [{ nome: "Cliente", cargo: "Sindico", texto: "..." }]
+  parceiros: [], // Lista de parceiros: ["Condominio A", "Construtora B"]
+  cnpj: "", // Exemplo: "00.000.000/0001-00"
+  garantia: "" // Exemplo: "5 anos"
+};
+
 document.addEventListener('DOMContentLoaded', () => {
+  /* ==========================================================================
+     0. APLICACAO DA CONFIGURACAO (SITE_CONFIG)
+     ========================================================================== */
+  function applySiteConfig() {
+    // 1. Anos de mercado no hero
+    const metricAnos = document.getElementById('metric-anos');
+    const valAnos = document.getElementById('val-anos');
+    if (metricAnos) {
+      if (SITE_CONFIG.anosDeMercado && SITE_CONFIG.anosDeMercado.trim() !== '') {
+        if (valAnos) valAnos.textContent = SITE_CONFIG.anosDeMercado;
+        metricAnos.style.display = '';
+      } else {
+        metricAnos.style.display = 'none';
+      }
+    }
+
+    // 2. Obras entregues no hero
+    const metricObras = document.getElementById('metric-obras');
+    const valObras = document.getElementById('val-obras');
+    if (metricObras) {
+      if (SITE_CONFIG.obrasEntregues && SITE_CONFIG.obrasEntregues.trim() !== '') {
+        if (valObras) valObras.textContent = SITE_CONFIG.obrasEntregues;
+        metricObras.style.display = '';
+      } else {
+        metricObras.style.display = 'none';
+      }
+    }
+
+    // 3. Depoimentos na secao Confianca
+    const depoimentosGrid = document.getElementById('depoimentos-grid');
+    const trustIntro = document.getElementById('trust-intro');
+    if (depoimentosGrid) {
+      if (Array.isArray(SITE_CONFIG.depoimentos) && SITE_CONFIG.depoimentos.length > 0) {
+        depoimentosGrid.innerHTML = '';
+        SITE_CONFIG.depoimentos.forEach(d => {
+          const card = document.createElement('div');
+          card.className = 'testimonial-card';
+          card.innerHTML = `
+            <p class="testimonial-quote">"${d.texto || ''}"</p>
+            <div class="testimonial-meta">
+              <strong class="testimonial-name">${d.nome || ''}</strong>
+              <span class="testimonial-role">${d.cargo || ''}</span>
+            </div>
+          `;
+          depoimentosGrid.appendChild(card);
+        });
+        depoimentosGrid.style.display = '';
+        if (trustIntro) {
+          trustIntro.textContent = 'Avaliações de quem acompanhou nossas entregas e atestou nosso respeito a prazos e ambientes.';
+        }
+      } else {
+        depoimentosGrid.style.display = 'none';
+        if (trustIntro) {
+          trustIntro.textContent = 'Empresa estruturada para obras de qualquer porte, com segurança e compromisso formal.';
+        }
+      }
+    }
+
+    // 4. Faixa de parceiros e condominios atendidos
+    const parceirosBlock = document.getElementById('parceiros-block');
+    if (parceirosBlock) {
+      if (Array.isArray(SITE_CONFIG.parceiros) && SITE_CONFIG.parceiros.length > 0) {
+        const list = document.getElementById('parceiros-list');
+        if (list) {
+          list.innerHTML = SITE_CONFIG.parceiros.map((p, idx) => {
+            return `<span class="partner-item">${p}</span>${idx < SITE_CONFIG.parceiros.length - 1 ? '<span class="partner-separator">·</span>' : ''}`;
+          }).join(' ');
+        }
+        parceirosBlock.style.display = '';
+      } else {
+        parceirosBlock.style.display = 'none';
+      }
+    }
+
+    // 5. Regularidade fiscal (CNPJ)
+    const complianceCnpj = document.getElementById('compliance-cnpj');
+    const complianceCnpjVal = document.getElementById('compliance-cnpj-val');
+    const complianceDivider1 = document.getElementById('compliance-divider-1');
+    const footerCnpj = document.getElementById('footer-cnpj');
+    if (SITE_CONFIG.cnpj && SITE_CONFIG.cnpj.trim() !== '') {
+      if (complianceCnpjVal) complianceCnpjVal.textContent = 'CNPJ ' + SITE_CONFIG.cnpj;
+      if (complianceCnpj) complianceCnpj.style.display = '';
+      if (complianceDivider1) complianceDivider1.style.display = '';
+      if (footerCnpj) {
+        footerCnpj.textContent = 'CNPJ: ' + SITE_CONFIG.cnpj;
+        footerCnpj.style.display = '';
+      }
+    } else {
+      if (complianceCnpj) complianceCnpj.style.display = 'none';
+      if (complianceDivider1) complianceDivider1.style.display = 'none';
+      if (footerCnpj) footerCnpj.style.display = 'none';
+    }
+
+    // 6. Termo formal (Garantia)
+    const complianceGarantia = document.getElementById('compliance-garantia');
+    const complianceGarantiaVal = document.getElementById('compliance-garantia-val');
+    const complianceDivider2 = document.getElementById('compliance-divider-2');
+    if (SITE_CONFIG.garantia && SITE_CONFIG.garantia.trim() !== '') {
+      if (complianceGarantiaVal) complianceGarantiaVal.textContent = 'Garantia de ' + SITE_CONFIG.garantia;
+      if (complianceGarantia) complianceGarantia.style.display = '';
+      if (complianceDivider2) complianceDivider2.style.display = '';
+    } else {
+      if (complianceGarantia) complianceGarantia.style.display = 'none';
+      if (complianceDivider2) complianceDivider2.style.display = 'none';
+    }
+  }
+
+  applySiteConfig();
+
   /* ==========================================================================
      1. MENU MOBILE (Tela cheia com fundo azul profundo)
      ========================================================================== */
@@ -53,8 +179,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const previewPlaceholder = document.getElementById('preview-placeholder');
   const previewCode = document.getElementById('preview-code');
   const placeholderCode = document.getElementById('placeholder-code');
-  const previewCaption = document.getElementById('preview-caption');
-  const previewEditorialCaption = document.getElementById('preview-editorial-caption');
   const previewNote = document.getElementById('preview-note');
 
   function updateDesktopPreview(row) {
@@ -65,7 +189,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const imgSrc = row.getAttribute('data-img') || '';
 
     if (previewNote) previewNote.textContent = detail;
-    if (previewEditorialCaption) previewEditorialCaption.textContent = photo;
 
     if (imgSrc) {
       if (previewImg) {
@@ -85,7 +208,6 @@ document.addEventListener('DOMContentLoaded', () => {
       if (previewPlaceholder) {
         previewPlaceholder.style.display = 'flex';
         if (placeholderCode) placeholderCode.textContent = num.padStart(2, '0');
-        if (previewCaption) previewCaption.textContent = photo;
       }
     }
 
@@ -207,24 +329,24 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const worksData = {
     'work-1': {
-      before: 'Foto: fachada com descascamento, fungos e trincas de dilatação',
-      after: 'Foto: fachada totalmente restaurada, impermeabilizada e pintada',
-      location: 'Obra 01: Edifício residencial',
+      before: 'Fachada com descascamento, fungos e trincas de dilatação',
+      after: 'Fachada totalmente restaurada, impermeabilizada e pintada',
+      location: 'Obra 01: Edifício residencial em SC',
       worktype: 'Tratamento de trincas, selador acrílico e pintura airless',
       beforeImg: 'assets/fotos/obra-antes.webp',
       afterImg: 'assets/fotos/obra-depois.webp'
     },
     'work-2': {
-      before: 'Foto: living residencial com paredes descoloridas e manchas',
-      after: 'Foto: acabamento liso e aveludado com massa corrida e tinta fosca',
+      before: 'Living residencial com paredes descoloridas e manchas',
+      after: 'Acabamento liso e aveludado com massa corrida e tinta fosca',
       location: 'Obra 02: Residência de alto padrão',
       worktype: 'Lixamento Mirka sem pó, isolamento total e pintura de interiores',
       beforeImg: 'assets/fotos/obra-antes.webp',
       afterImg: 'assets/fotos/obra-depois.webp'
     },
     'work-3': {
-      before: 'Foto: parede em alvenaria crua com imperfeições visíveis',
-      after: 'Foto: parede decorativa com cimento queimado fosco e hidrorrepelente',
+      before: 'Parede em alvenaria crua com imperfeições visíveis',
+      after: 'Parede decorativa com cimento queimado fosco e hidrorrepelente',
       location: 'Obra 03: Espaço corporativo',
       worktype: 'Aplicação técnica de cimento queimado e selador de proteção',
       beforeImg: 'assets/fotos/obra-antes.webp',
@@ -287,4 +409,53 @@ document.addEventListener('DOMContentLoaded', () => {
   } else {
     revealElements.forEach(el => el.classList.add('is-revealed'));
   }
+
+  /* ==========================================================================
+     5. RASTREAMENTO DELEGADO DE CLIQUES NO WHATSAPP (Meta Pixel e GA4)
+     ========================================================================== */
+  document.addEventListener('click', (e) => {
+    const waLink = e.target.closest('a[href*="wa.me"]');
+    if (!waLink) return;
+
+    let posicao = 'geral';
+    let servico = 'Geral';
+
+    if (waLink.closest('.hero-section')) {
+      posicao = 'hero';
+    } else if (waLink.closest('.service-row') || waLink.closest('.services-section')) {
+      posicao = 'servico';
+      const serviceRow = waLink.closest('.service-row');
+      if (serviceRow) {
+        const nameEl = serviceRow.querySelector('.service-name');
+        if (nameEl && nameEl.textContent) {
+          servico = nameEl.textContent.trim();
+        }
+      }
+    } else if (waLink.closest('.final-cta-section')) {
+      posicao = 'cta_final';
+    } else if (waLink.classList.contains('floating-wa-btn') || waLink.closest('.floating-wa-btn')) {
+      posicao = 'flutuante';
+    } else if (waLink.closest('.site-footer')) {
+      posicao = 'rodape';
+    } else if (waLink.closest('.site-header')) {
+      posicao = 'header';
+    }
+
+    // Disparo Meta Pixel (fbq)
+    if (typeof window.fbq === 'function') {
+      try {
+        window.fbq('track', 'Contact', { content_name: servico });
+      } catch (_) {}
+    }
+
+    // Disparo Google Analytics 4 (gtag)
+    if (typeof window.gtag === 'function') {
+      try {
+        window.gtag('event', 'clique_whatsapp', {
+          servico: servico,
+          posicao: posicao
+        });
+      } catch (_) {}
+    }
+  });
 });

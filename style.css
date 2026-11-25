@@ -125,9 +125,15 @@ p {
   margin-bottom: 14px;
 }
 
-.section-label.label-white {
-  color: var(--color-white);
-  opacity: 0.9;
+.section-label.label-white,
+.hero-section .section-label {
+  color: var(--color-white) !important;
+  opacity: 1 !important;
+}
+
+.hero-content .section-filet {
+  background-color: var(--color-white);
+  opacity: 0.8;
 }
 
 .section-title {
@@ -453,28 +459,11 @@ p {
   padding: 32px 24px;
 }
 
-.hero-photo-box .placeholder-caption {
-  color: var(--color-white);
-  font-size: 1rem;
-  font-weight: 600;
-}
-
-.hero-photo-box .placeholder-meta {
-  color: var(--color-concrete);
-  font-size: 0.75rem;
-  margin-top: 8px;
-}
-
-.placeholder-technical-badge {
-  font-family: var(--font-title);
-  font-size: 0.6875rem;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-  color: var(--color-concrete);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  padding: 4px 8px;
-  border-radius: 2px;
-  margin-bottom: 16px;
+.placeholder-technical-badge,
+.placeholder-caption,
+.placeholder-meta,
+.photo-editorial-caption {
+  display: none !important;
 }
 
 /* Blocos cinzas para placeholders de fotos reais */
@@ -488,14 +477,6 @@ p {
   justify-content: center;
   align-items: flex-start;
   position: relative;
-}
-
-.placeholder-caption {
-  font-size: 0.875rem;
-  color: var(--color-graphite);
-  font-weight: 500;
-  line-height: 1.4;
-  font-style: normal;
 }
 
 /* 7. Secao 01 · Servicos (Lista Editorial com Acordeao no celular) */
@@ -681,14 +662,7 @@ p {
 }
 
 .photo-editorial-caption {
-  font-size: 0.75rem;
-  color: var(--color-concrete);
-  font-weight: 500;
-  line-height: 1.4;
-  padding: 8px 0 0;
-  border-top: 1px solid var(--color-concrete-light);
-  margin-top: 6px;
-  display: block;
+  display: none !important;
 }
 
 .service-action-link {
@@ -1267,6 +1241,26 @@ p {
 .coverage-cities-block {
   border-top: 1px solid var(--color-concrete-light);
   padding-top: 16px;
+}
+
+.cities-chips-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.city-chip {
+  display: inline-block;
+  padding: 6px 14px;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-concrete-light);
+  border-radius: var(--radius-subtle);
+  font-family: var(--font-title);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-blue-deep);
+  letter-spacing: 0.03em;
 }
 
 .cities-list-text {
