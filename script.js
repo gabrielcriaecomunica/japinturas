@@ -194,11 +194,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (previewImg) {
         previewImg.src = imgSrc;
         previewImg.alt = photo;
-        if (num === '1') {
-          previewImg.removeAttribute('data-provisoria');
-        } else {
-          previewImg.setAttribute('data-provisoria', 'true');
-        }
+        previewImg.removeAttribute('data-provisoria');
       }
       if (previewCode) previewCode.textContent = num.padStart(2, '0');
       if (previewFigure) previewFigure.style.display = 'block';
