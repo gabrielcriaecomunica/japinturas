@@ -1394,11 +1394,12 @@ p {
 
 .footer-bottom {
   padding-top: 24px;
+  padding-bottom: 40px;
   display: flex;
   flex-direction: column;
   gap: 8px;
   font-size: 0.8125rem;
-  color: var(--color-concrete);
+  color: #C2C4CC;
 }
 
 .footer-dev a {
@@ -1573,6 +1574,8 @@ p {
   .footer-bottom {
     flex-direction: row;
     justify-content: space-between;
+    align-items: center;
+    padding-right: 120px;
   }
 }
 

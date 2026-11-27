@@ -333,20 +333,20 @@ document.addEventListener('DOMContentLoaded', () => {
       afterImg: 'assets/fotos/obra-depois.webp'
     },
     'work-2': {
-      before: 'Living residencial com paredes descoloridas e manchas',
-      after: 'Acabamento liso e aveludado com massa corrida e tinta fosca',
-      location: 'Obra 02: Residência de alto padrão',
-      worktype: 'Lixamento Mirka sem pó, isolamento total e pintura de interiores',
-      beforeImg: 'assets/fotos/obra-antes.webp',
-      afterImg: 'assets/fotos/obra-depois.webp'
+      before: 'Telhado cerâmico desgastado por umidade, fungos e intempéries',
+      after: 'Telhado limpo, recuperado e protegido com resina impermeabilizante',
+      location: 'Obra 02: Residência no litoral',
+      worktype: 'Lavagem técnica de alta pressão e aplicação de resina hidrorrepelente',
+      beforeImg: 'assets/fotos/obra-telhado-antes.webp',
+      afterImg: 'assets/fotos/obra-telhado-depois.webp'
     },
     'work-3': {
-      before: 'Parede em alvenaria crua com imperfeições visíveis',
-      after: 'Parede decorativa com cimento queimado fosco e hidrorrepelente',
-      location: 'Obra 03: Espaço corporativo',
-      worktype: 'Aplicação técnica de cimento queimado e selador de proteção',
-      beforeImg: 'assets/fotos/obra-antes.webp',
-      afterImg: 'assets/fotos/obra-depois.webp'
+      before: 'Parede interna preparada com fita e fundo selador',
+      after: 'Parede decorativa finalizada em cimento queimado e efeito corten',
+      location: 'Obra 03: Living residencial contemporâneo',
+      worktype: 'Aplicação técnica de efeito decorativo artesanal com proteção',
+      beforeImg: 'assets/fotos/obra-cimento-antes.webp',
+      afterImg: 'assets/fotos/obra-cimento-depois.webp'
     }
   };
 
