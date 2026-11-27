@@ -371,8 +371,14 @@ document.addEventListener('DOMContentLoaded', () => {
       if (afterCaption) afterCaption.textContent = data.after;
       if (compLocation) compLocation.textContent = data.location;
       if (compWorktype) compWorktype.textContent = data.worktype;
-      if (compImgBefore && data.beforeImg) compImgBefore.src = data.beforeImg;
-      if (compImgAfter && data.afterImg) compImgAfter.src = data.afterImg;
+      if (compImgBefore && data.beforeImg) {
+        compImgBefore.src = data.beforeImg;
+        compImgBefore.alt = data.before;
+      }
+      if (compImgAfter && data.afterImg) {
+        compImgAfter.src = data.afterImg;
+        compImgAfter.alt = data.after;
+      }
 
       // Reseta para 50% para permitir comparacao imediata
       setSliderPosition(50);

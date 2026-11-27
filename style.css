@@ -1402,6 +1402,12 @@ p {
   color: #C2C4CC;
 }
 
+.footer-bottom p,
+.footer-copyright,
+.footer-dev {
+  color: #C2C4CC;
+}
+
 .footer-dev a {
   color: var(--color-white);
   font-weight: 500;
