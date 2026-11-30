@@ -87,6 +87,10 @@ button {
   background: none;
 }
 
+button, a, input, [role="button"] {
+  touch-action: manipulation;
+}
+
 /* 3. Tipografia base e elementos de marca */
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-title);
@@ -155,7 +159,7 @@ p {
   width: 100%;
   max-width: var(--container-max);
   margin: 0 auto;
-  padding: 0 20px;
+  padding: 0 max(16px, env(safe-area-inset-right, 16px)) 0 max(16px, env(safe-area-inset-left, 16px));
 }
 
 /* 4. Botoes austeros e tecnicos */
@@ -164,14 +168,21 @@ p {
   align-items: center;
   justify-content: center;
   font-family: var(--font-title);
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
-  padding: 14px 24px;
+  padding: 14px 20px;
+  min-height: 48px;
   border-radius: var(--radius-btn);
   transition: var(--transition-fast);
   text-align: center;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn:active {
+  transform: scale(0.98);
 }
 
 .btn-primary {
@@ -261,11 +272,15 @@ p {
   display: flex;
   flex-direction: column;
   justify-content: center;
+  align-items: center;
   gap: 6px;
-  width: 40px;
-  height: 40px;
-  padding: 8px;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 10px 8px;
   color: var(--color-white);
+  -webkit-tap-highlight-color: transparent;
 }
 
 .menu-line {
@@ -286,10 +301,12 @@ p {
   left: 0;
   width: 100%;
   height: calc(100vh - 72px);
+  height: calc(100dvh - 72px);
   background-color: var(--color-blue-deep);
-  padding: 40px 24px;
+  padding: 32px 24px calc(32px + env(safe-area-inset-bottom, 0px));
   z-index: 999;
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .header-nav.is-open .nav-links {
@@ -352,11 +369,12 @@ p {
 
 .hero-title {
   color: var(--color-white);
-  font-size: 2.15rem;
+  font-size: clamp(1.85rem, 6.5vw, 2.85rem);
   font-weight: 700;
   line-height: 1.15;
-  margin-bottom: 20px;
+  margin-bottom: 18px;
   letter-spacing: -0.02em;
+  word-break: break-word;
 }
 
 .hero-subtitle {
@@ -508,6 +526,7 @@ p {
   font-weight: 700;
   letter-spacing: 0.15em;
   color: var(--color-blue-royal);
+  white-space: nowrap;
 }
 
 .group-title {
@@ -525,10 +544,16 @@ p {
 .service-row-summary {
   display: flex;
   align-items: flex-start;
-  gap: 16px;
-  padding: 20px 0;
+  gap: 14px;
+  padding: 18px 0;
   cursor: pointer;
   user-select: none;
+  min-height: 48px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.service-row-summary:active {
+  opacity: 0.85;
 }
 
 .service-number {
@@ -571,10 +596,10 @@ p {
   transform: rotate(45deg);
 }
 
-/* Corpo expansivel do servico */
+/* Corpo expansivel do servico (Mobile first) */
 .service-row-body {
   display: none;
-  padding: 0 0 24px 48px;
+  padding: 10px 0 20px 0;
   flex-direction: column;
   gap: 14px;
 }
@@ -630,7 +655,16 @@ p {
   background-color: var(--color-offwhite);
 }
 
-.service-real-img,
+.service-real-img {
+  width: 100%;
+  height: auto;
+  max-height: 260px;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: center 25%;
+  display: block;
+}
+
 .preview-real-img {
   width: 100%;
   height: auto;
@@ -667,19 +701,32 @@ p {
 
 .service-action-link {
   font-family: var(--font-title);
-  font-size: 0.8125rem;
+  font-size: 0.75rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   color: var(--color-blue-royal);
   text-transform: uppercase;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  margin-top: 6px;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 12px 18px;
+  background-color: var(--color-offwhite);
+  border: 1px solid var(--color-concrete-light);
+  border-radius: var(--radius-btn);
+  width: 100%;
+  text-align: center;
+  white-space: nowrap;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+  -webkit-tap-highlight-color: transparent;
 }
 
-.service-action-link:hover {
-  color: var(--color-blue-deep);
+.service-action-link:hover,
+.service-action-link:active {
+  background-color: var(--color-blue-royal);
+  color: var(--color-white);
+  border-color: var(--color-blue-royal);
 }
 
 /* Painel fixo lateral no desktop (oculto no celular) */
@@ -776,24 +823,43 @@ p {
 .works-tab-nav {
   display: flex;
   gap: 8px;
-  margin-bottom: 24px;
+  margin-bottom: 20px;
   overflow-x: auto;
-  padding-bottom: 8px;
+  padding-bottom: 4px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  scroll-snap-type: x mandatory;
+}
+
+.works-tab-nav::-webkit-scrollbar {
+  display: none;
 }
 
 .tab-btn {
   font-family: var(--font-title);
   font-size: 0.75rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  padding: 10px 16px;
+  padding: 12px 16px;
+  min-height: 44px;
   background-color: var(--color-offwhite);
   color: var(--color-graphite);
   border: 1px solid var(--color-concrete-light);
   border-radius: 2px;
   white-space: nowrap;
+  flex-shrink: 0;
+  scroll-snap-align: start;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   transition: var(--transition-fast);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tab-btn:active {
+  transform: scale(0.97);
 }
 
 .tab-btn.is-active,
@@ -1328,6 +1394,7 @@ p {
 .final-cta-microcopy {
   font-size: 0.8125rem;
   color: rgba(255, 255, 255, 0.7);
+  padding-right: 80px;
 }
 
 /* 15. Rodape */
@@ -1394,7 +1461,7 @@ p {
 
 .footer-bottom {
   padding-top: 24px;
-  padding-bottom: 40px;
+  padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px));
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -1416,24 +1483,29 @@ p {
 /* 16. Botao Flutuante de WhatsApp (Azul Royal estrito, cantos levemente arredondados) */
 .floating-wa-btn {
   position: fixed;
-  bottom: 24px;
-  right: 20px;
-  min-width: 82px;
-  height: 64px;
-  padding: 8px 10px;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  right: max(16px, env(safe-area-inset-right, 16px));
+  min-width: 76px;
+  height: 56px;
+  padding: 6px 8px;
   background-color: var(--color-blue-royal);
   color: var(--color-white);
   border: 1px solid rgba(255, 255, 255, 0.25);
-  border-radius: 8px; /* Cantos levemente arredondados */
-  box-shadow: 0 6px 20px rgba(11, 13, 74, 0.4);
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(11, 13, 74, 0.35);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 5px;
+  gap: 3px;
   z-index: 990;
   text-decoration: none;
   transition: transform var(--transition-fast), background-color var(--transition-fast), box-shadow var(--transition-fast);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.floating-wa-btn:active {
+  transform: scale(0.95);
 }
 
 .floating-wa-btn:hover {
@@ -1443,14 +1515,14 @@ p {
 }
 
 .wa-icon-svg {
-  width: 24px;
-  height: 24px;
+  width: 22px;
+  height: 22px;
   display: block;
 }
 
 .floating-wa-text {
   font-family: var(--font-title);
-  font-size: 0.625rem;
+  font-size: 0.5625rem;
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -1492,6 +1564,35 @@ p {
 @media (min-width: 768px) {
   .section-title {
     font-size: 2.375rem;
+  }
+
+  .container {
+    padding: 0 24px;
+  }
+
+  .final-cta-microcopy {
+    padding-right: 0;
+  }
+
+  .footer-bottom {
+    padding-bottom: 40px;
+  }
+
+  .floating-wa-btn {
+    min-width: 86px;
+    height: 64px;
+    bottom: 24px;
+    right: 20px;
+    gap: 5px;
+  }
+
+  .wa-icon-svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .floating-wa-text {
+    font-size: 0.625rem;
   }
 
   .header-cta {
@@ -1659,7 +1760,21 @@ p {
 
   .service-row-body {
     display: flex !important;
-    padding-bottom: 24px;
+    padding: 0 0 24px 48px;
+  }
+
+  .service-action-link {
+    width: auto;
+    background-color: transparent;
+    border: none;
+    padding: 0;
+    min-height: unset;
+  }
+
+  .service-action-link:hover {
+    background-color: transparent;
+    color: var(--color-blue-deep);
+    border: none;
   }
 
   .service-mobile-photo {
