@@ -130,6 +130,16 @@ document.addEventListener('DOMContentLoaded', () => {
       if (complianceGarantia) complianceGarantia.style.display = 'none';
       if (complianceDivider2) complianceDivider2.style.display = 'none';
     }
+
+    // 7. Visibilidade da secao Confianca (exibe somente se houver dados reais preenchidos)
+    const confiancaSection = document.getElementById('confianca');
+    if (confiancaSection) {
+      const hasContent = (Array.isArray(SITE_CONFIG.depoimentos) && SITE_CONFIG.depoimentos.length > 0) ||
+                         (Array.isArray(SITE_CONFIG.parceiros) && SITE_CONFIG.parceiros.length > 0) ||
+                         (SITE_CONFIG.cnpj && SITE_CONFIG.cnpj.trim() !== '') ||
+                         (SITE_CONFIG.garantia && SITE_CONFIG.garantia.trim() !== '');
+      confiancaSection.style.display = hasContent ? '' : 'none';
+    }
   }
 
   applySiteConfig();
