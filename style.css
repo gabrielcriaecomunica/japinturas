@@ -219,8 +219,8 @@ p {
 }
 
 .btn-lg {
-  padding: 18px 36px;
-  font-size: 0.9375rem;
+  padding: 14px 20px;
+  font-size: 0.8125rem;
 }
 
 .btn-block {
@@ -1564,6 +1564,11 @@ p {
 @media (min-width: 768px) {
   .section-title {
     font-size: 2.375rem;
+  }
+
+  .btn-lg {
+    padding: 18px 36px;
+    font-size: 0.9375rem;
   }
 
   .container {
