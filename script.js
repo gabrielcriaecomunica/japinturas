@@ -329,24 +329,24 @@ document.addEventListener('DOMContentLoaded', () => {
       after: 'Fachada totalmente restaurada, impermeabilizada e pintada',
       location: 'Obra 01: Edifício residencial em SC',
       worktype: 'Tratamento de trincas, selador acrílico e pintura airless',
-      beforeImg: 'assets/fotos/obra-antes.webp',
-      afterImg: 'assets/fotos/obra-depois.webp'
+      beforeImg: 'assets/fotos/obra-antes.webp?v=3',
+      afterImg: 'assets/fotos/obra-depois.webp?v=3'
     },
     'work-2': {
       before: 'Telhado cerâmico desgastado por umidade, fungos e intempéries',
       after: 'Telhado limpo, recuperado e protegido com resina impermeabilizante',
       location: 'Obra 02: Residência no litoral',
       worktype: 'Lavagem técnica de alta pressão e aplicação de resina hidrorrepelente',
-      beforeImg: 'assets/fotos/obra-telhado-antes.webp',
-      afterImg: 'assets/fotos/obra-telhado-depois.webp'
+      beforeImg: 'assets/fotos/obra-telhado-antes.webp?v=3',
+      afterImg: 'assets/fotos/obra-telhado-depois.webp?v=3'
     },
     'work-3': {
       before: 'Parede interna preparada com fita e fundo selador',
       after: 'Parede decorativa finalizada em cimento queimado e efeito corten',
       location: 'Obra 03: Living residencial contemporâneo',
       worktype: 'Aplicação técnica de efeito decorativo artesanal com proteção',
-      beforeImg: 'assets/fotos/obra-cimento-antes.webp',
-      afterImg: 'assets/fotos/obra-cimento-depois.webp'
+      beforeImg: 'assets/fotos/obra-cimento-antes.webp?v=3',
+      afterImg: 'assets/fotos/obra-cimento-depois.webp?v=3'
     }
   };
 
