@@ -133,9 +133,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (heroChips.length > 0 && heroWaBtn) {
     const labelMap = {
-      'Condomínio ou Prédio': 'Orçar para Condomínio no WhatsApp',
-      'Casa ou Sobrado': 'Orçar para Residência no WhatsApp',
-      'Comércio ou Galpão': 'Orçar para Comércio no WhatsApp'
+      'Condomínio ou Prédio': 'Orçar Condomínio no WhatsApp',
+      'Casa ou Sobrado': 'Orçar Residência no WhatsApp',
+      'Comércio ou Galpão': 'Orçar Comércio no WhatsApp'
     };
 
     heroChips.forEach(chip => {
