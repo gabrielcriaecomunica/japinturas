@@ -1,143 +1,91 @@
 /**
  * JA Pinturas - Script Principal
  * Funcionalidades:
- * 0. Configuracao global (SITE_CONFIG) e ocultacao automatica de dados vazios
+ * 0. Configuracao global (SITE_CONFIG) e exibicao condicional
  * 1. Menu mobile em tela cheia com bloqueio de scroll
- * 2. Acordeao de servicos no celular e preview dinamico no desktop
- * 3. Comparador interativo de antes e depois com suporte a touch e drag
- * 4. Animacoes de scroll discretas com IntersectionObserver
- * 5. Rastreamento delegado de cliques no WhatsApp (Meta Pixel e GA4)
+ * 2. Seletor rapido de obra no Hero (WhatsApp direto)
+ * 3. Comparador interativo Antes e Depois com touch/pointer e abas
+ * 4. Configurador interativo de orcamento (Lead Capture WhatsApp)
+ * 5. Animacoes discretas de scroll
+ * 6. Rastreamento delegado de cliques no WhatsApp (Meta Pixel e GA4)
  */
 
-/**
- * CONFIGURACAO EDITAVEL DO SITE
- * Preencha os campos abaixo conforme os dados oficiais da empresa.
- * Se deixados vazios ("" ou []), os blocos correspondentes serao automaticamente
- * ocultados (display: none), sem deixar espacos vazios na pagina.
- */
 const SITE_CONFIG = {
-  anosDeMercado: "", // Exemplo: "10"
-  obrasEntregues: "", // Exemplo: "200+"
-  depoimentos: [], // Lista de depoimentos: [{ nome: "Cliente", cargo: "Sindico", texto: "..." }]
-  parceiros: [], // Lista de parceiros: ["Condominio A", "Construtora B"]
-  cnpj: "", // Exemplo: "00.000.000/0001-00"
-  garantia: "" // Exemplo: "5 anos"
+  anosDeMercado: "",
+  obrasEntregues: "",
+  depoimentos: [],
+  parceiros: [],
+  cnpj: "",
+  garantia: ""
 };
 
 document.addEventListener('DOMContentLoaded', () => {
+  const WA_BASE = 'https://wa.me/5547992287236?text=';
+
   /* ==========================================================================
      0. APLICACAO DA CONFIGURACAO (SITE_CONFIG)
      ========================================================================== */
   function applySiteConfig() {
-    // 1. Anos de mercado no hero
     const metricAnos = document.getElementById('metric-anos');
     const valAnos = document.getElementById('val-anos');
-    if (metricAnos) {
-      if (SITE_CONFIG.anosDeMercado && SITE_CONFIG.anosDeMercado.trim() !== '') {
-        if (valAnos) valAnos.textContent = SITE_CONFIG.anosDeMercado;
-        metricAnos.style.display = '';
-      } else {
-        metricAnos.style.display = 'none';
-      }
-    }
-
-    // 2. Obras entregues no hero
     const metricObras = document.getElementById('metric-obras');
     const valObras = document.getElementById('val-obras');
-    if (metricObras) {
-      if (SITE_CONFIG.obrasEntregues && SITE_CONFIG.obrasEntregues.trim() !== '') {
-        if (valObras) valObras.textContent = SITE_CONFIG.obrasEntregues;
-        metricObras.style.display = '';
-      } else {
-        metricObras.style.display = 'none';
-      }
+    const heroSepExtra = document.getElementById('hero-sep-extra');
+
+    let hasExtraMetric = false;
+    if (metricAnos && SITE_CONFIG.anosDeMercado && SITE_CONFIG.anosDeMercado.trim() !== '') {
+      if (valAnos) valAnos.textContent = SITE_CONFIG.anosDeMercado;
+      metricAnos.style.display = '';
+      hasExtraMetric = true;
+    }
+    if (metricObras && SITE_CONFIG.obrasEntregues && SITE_CONFIG.obrasEntregues.trim() !== '') {
+      if (valObras) valObras.textContent = SITE_CONFIG.obrasEntregues;
+      metricObras.style.display = '';
+      hasExtraMetric = true;
+    }
+    if (heroSepExtra && hasExtraMetric) {
+      heroSepExtra.style.display = '';
     }
 
-    // 3. Depoimentos na secao Confianca
     const depoimentosGrid = document.getElementById('depoimentos-grid');
-    const trustIntro = document.getElementById('trust-intro');
-    if (depoimentosGrid) {
-      if (Array.isArray(SITE_CONFIG.depoimentos) && SITE_CONFIG.depoimentos.length > 0) {
-        depoimentosGrid.innerHTML = '';
-        SITE_CONFIG.depoimentos.forEach(d => {
-          const card = document.createElement('div');
-          card.className = 'testimonial-card';
-          card.innerHTML = `
-            <p class="testimonial-quote">"${d.texto || ''}"</p>
-            <div class="testimonial-meta">
-              <strong class="testimonial-name">${d.nome || ''}</strong>
-              <span class="testimonial-role">${d.cargo || ''}</span>
-            </div>
-          `;
-          depoimentosGrid.appendChild(card);
-        });
-        depoimentosGrid.style.display = '';
-        if (trustIntro) {
-          trustIntro.textContent = 'Avaliações de quem acompanhou nossas entregas e atestou nosso respeito a prazos e ambientes.';
-        }
-      } else {
-        depoimentosGrid.style.display = 'none';
-        if (trustIntro) {
-          trustIntro.textContent = 'Empresa estruturada para obras de qualquer porte, com segurança e compromisso formal.';
-        }
-      }
+    if (depoimentosGrid && Array.isArray(SITE_CONFIG.depoimentos) && SITE_CONFIG.depoimentos.length > 0) {
+      depoimentosGrid.innerHTML = '';
+      SITE_CONFIG.depoimentos.forEach(d => {
+        const card = document.createElement('div');
+        card.className = 'testimonial-card';
+        card.innerHTML = `
+          <p class="testimonial-quote">"${d.texto || ''}"</p>
+          <div class="testimonial-meta">
+            <strong class="testimonial-name">${d.nome || ''}</strong>
+            <span class="testimonial-role">${d.cargo || ''}</span>
+          </div>
+        `;
+        depoimentosGrid.appendChild(card);
+      });
+      depoimentosGrid.style.display = '';
     }
 
-    // 4. Faixa de parceiros e condominios atendidos
     const parceirosBlock = document.getElementById('parceiros-block');
-    if (parceirosBlock) {
-      if (Array.isArray(SITE_CONFIG.parceiros) && SITE_CONFIG.parceiros.length > 0) {
-        const list = document.getElementById('parceiros-list');
-        if (list) {
-          list.innerHTML = SITE_CONFIG.parceiros.map((p, idx) => {
-            return `<span class="partner-item">${p}</span>${idx < SITE_CONFIG.parceiros.length - 1 ? '<span class="partner-separator">·</span>' : ''}`;
-          }).join(' ');
-        }
-        parceirosBlock.style.display = '';
-      } else {
-        parceirosBlock.style.display = 'none';
+    if (parceirosBlock && Array.isArray(SITE_CONFIG.parceiros) && SITE_CONFIG.parceiros.length > 0) {
+      const list = document.getElementById('parceiros-list');
+      if (list) {
+        list.innerHTML = SITE_CONFIG.parceiros.map((p, idx) => {
+          return `<span class="partner-item">${p}</span>${idx < SITE_CONFIG.parceiros.length - 1 ? '<span class="partner-separator">·</span>' : ''}`;
+        }).join(' ');
       }
+      parceirosBlock.style.display = '';
     }
 
-    // 5. Regularidade fiscal (CNPJ)
-    const complianceCnpj = document.getElementById('compliance-cnpj');
-    const complianceCnpjVal = document.getElementById('compliance-cnpj-val');
-    const complianceDivider1 = document.getElementById('compliance-divider-1');
     const footerCnpj = document.getElementById('footer-cnpj');
-    if (SITE_CONFIG.cnpj && SITE_CONFIG.cnpj.trim() !== '') {
-      if (complianceCnpjVal) complianceCnpjVal.textContent = 'CNPJ ' + SITE_CONFIG.cnpj;
-      if (complianceCnpj) complianceCnpj.style.display = '';
-      if (complianceDivider1) complianceDivider1.style.display = '';
-      if (footerCnpj) {
-        footerCnpj.textContent = 'CNPJ: ' + SITE_CONFIG.cnpj;
-        footerCnpj.style.display = '';
-      }
-    } else {
-      if (complianceCnpj) complianceCnpj.style.display = 'none';
-      if (complianceDivider1) complianceDivider1.style.display = 'none';
-      if (footerCnpj) footerCnpj.style.display = 'none';
+    if (footerCnpj && SITE_CONFIG.cnpj && SITE_CONFIG.cnpj.trim() !== '') {
+      footerCnpj.textContent = 'CNPJ: ' + SITE_CONFIG.cnpj;
+      footerCnpj.style.display = '';
     }
 
-    // 6. Termo formal (Garantia)
-    const complianceGarantia = document.getElementById('compliance-garantia');
-    const complianceGarantiaVal = document.getElementById('compliance-garantia-val');
-    const complianceDivider2 = document.getElementById('compliance-divider-2');
-    if (SITE_CONFIG.garantia && SITE_CONFIG.garantia.trim() !== '') {
-      if (complianceGarantiaVal) complianceGarantiaVal.textContent = 'Garantia de ' + SITE_CONFIG.garantia;
-      if (complianceGarantia) complianceGarantia.style.display = '';
-      if (complianceDivider2) complianceDivider2.style.display = '';
-    } else {
-      if (complianceGarantia) complianceGarantia.style.display = 'none';
-      if (complianceDivider2) complianceDivider2.style.display = 'none';
-    }
-
-    // 7. Visibilidade da secao Confianca (exibe somente se houver dados reais preenchidos)
     const confiancaSection = document.getElementById('confianca');
     if (confiancaSection) {
       const hasContent = (Array.isArray(SITE_CONFIG.depoimentos) && SITE_CONFIG.depoimentos.length > 0) ||
-                         (Array.isArray(SITE_CONFIG.parceiros) && SITE_CONFIG.parceiros.length > 0) ||
-                         (SITE_CONFIG.cnpj && SITE_CONFIG.cnpj.trim() !== '') ||
-                         (SITE_CONFIG.garantia && SITE_CONFIG.garantia.trim() !== '');
+                         (Array.isArray(SITE_CONFIG.parceiros) && SITE_CONFIG.parceiros.length > 0);
       confiancaSection.style.display = hasContent ? '' : 'none';
     }
   }
@@ -145,13 +93,14 @@ document.addEventListener('DOMContentLoaded', () => {
   applySiteConfig();
 
   /* ==========================================================================
-     1. MENU MOBILE (Tela cheia com fundo azul profundo)
+     1. MENU MOBILE
      ========================================================================== */
   const menuBtn = document.getElementById('btn-menu');
   const navMenu = document.getElementById('menu-navegacao');
   const navLinks = document.querySelectorAll('.nav-item, .nav-mobile-footer a');
 
   function toggleMenu(isOpen) {
+    if (!navMenu || !menuBtn) return;
     const shouldOpen = typeof isOpen === 'boolean' ? isOpen : !navMenu.classList.contains('is-open');
     if (shouldOpen) {
       navMenu.classList.add('is-open');
@@ -166,13 +115,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (menuBtn && navMenu) {
     menuBtn.addEventListener('click', () => toggleMenu());
-
-    // Fecha o menu ao clicar em qualquer link interno
     navLinks.forEach(link => {
       link.addEventListener('click', () => toggleMenu(false));
     });
-
-    // Fecha o menu com a tecla Escape
     window.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && navMenu.classList.contains('is-open')) {
         toggleMenu(false);
@@ -181,90 +126,30 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ==========================================================================
-     2. SERVICOS: ACORDEAO NO CELULAR E PREVIEW NO DESKTOP
+     2. SELETOR RAPIDO NO HERO
      ========================================================================== */
-  const serviceRows = document.querySelectorAll('.service-row');
-  const previewFigure = document.getElementById('preview-figure');
-  const previewImg = document.getElementById('preview-img');
-  const previewPlaceholder = document.getElementById('preview-placeholder');
-  const previewCode = document.getElementById('preview-code');
-  const placeholderCode = document.getElementById('placeholder-code');
-  const previewNote = document.getElementById('preview-note');
+  const heroChips = document.querySelectorAll('#hero-type-chips .quick-chip');
+  const heroWaBtn = document.getElementById('hero-wa-btn');
 
-  function updateDesktopPreview(row) {
-    if (!row) return;
-    const num = row.getAttribute('data-service') || '01';
-    const photo = row.getAttribute('data-photo') || '';
-    const detail = row.getAttribute('data-detail') || '';
-    const imgSrc = row.getAttribute('data-img') || '';
+  if (heroChips.length > 0 && heroWaBtn) {
+    const labelMap = {
+      'Condomínio ou Prédio': 'Orçar para Condomínio no WhatsApp',
+      'Casa ou Sobrado': 'Orçar para Residência no WhatsApp',
+      'Comércio ou Galpão': 'Orçar para Comércio no WhatsApp'
+    };
 
-    if (previewNote) previewNote.textContent = detail;
+    heroChips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        heroChips.forEach(c => c.classList.remove('is-selected'));
+        chip.classList.add('is-selected');
 
-    if (imgSrc) {
-      if (previewImg) {
-        previewImg.src = imgSrc;
-        previewImg.alt = photo;
-        previewImg.removeAttribute('data-provisoria');
-      }
-      if (previewCode) previewCode.textContent = num.padStart(2, '0');
-      if (previewFigure) previewFigure.style.display = 'block';
-      if (previewPlaceholder) previewPlaceholder.style.display = 'none';
-    } else {
-      if (previewFigure) previewFigure.style.display = 'none';
-      if (previewPlaceholder) {
-        previewPlaceholder.style.display = 'flex';
-        if (placeholderCode) placeholderCode.textContent = num.padStart(2, '0');
-      }
-    }
-
-    serviceRows.forEach(r => r.classList.remove('is-active'));
-    row.classList.add('is-active');
-  }
-
-  serviceRows.forEach(row => {
-    const summary = row.querySelector('.service-row-summary');
-
-    if (summary) {
-      summary.addEventListener('click', () => {
-        const isMobile = window.innerWidth < 1024;
-        if (isMobile) {
-          const wasOpen = row.classList.contains('is-open');
-          // Fecha os outros para manter foco editorial
-          serviceRows.forEach(r => {
-            r.classList.remove('is-open');
-            const btn = r.querySelector('.service-row-summary');
-            if (btn) btn.setAttribute('aria-expanded', 'false');
-          });
-
-          if (!wasOpen) {
-            row.classList.add('is-open');
-            summary.setAttribute('aria-expanded', 'true');
-          }
-        } else {
-          updateDesktopPreview(row);
-        }
+        const selectedType = chip.getAttribute('data-type') || 'Condomínio ou Prédio';
+        const msg = `Olá! Vim pelo site e gostaria de um orçamento para ${selectedType}.`;
+        heroWaBtn.href = WA_BASE + encodeURIComponent(msg);
+        heroWaBtn.textContent = labelMap[selectedType] || 'Pedir orçamento no WhatsApp';
+        heroWaBtn.setAttribute('data-selected-type', selectedType);
       });
-
-      // Suporte a teclado no summary
-      summary.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          summary.click();
-        }
-      });
-    }
-
-    // Hover no desktop atualiza o preview lateral
-    row.addEventListener('mouseenter', () => {
-      if (window.innerWidth >= 1024) {
-        updateDesktopPreview(row);
-      }
     });
-  });
-
-  // Inicializa o primeiro servico como ativo
-  if (serviceRows.length > 0 && window.innerWidth < 1024) {
-    serviceRows[0].classList.add('is-open');
   }
 
   /* ==========================================================================
@@ -315,29 +200,26 @@ document.addEventListener('DOMContentLoaded', () => {
     comparisonStage.addEventListener('pointerup', stopDragging);
     comparisonStage.addEventListener('pointercancel', stopDragging);
 
-    // Suporte ao input acessivel por teclado
     if (sliderRange) {
       sliderRange.addEventListener('input', (e) => {
         setSliderPosition(parseFloat(e.target.value));
       });
     }
 
-    // Inicializa posicao em 50%
     setSliderPosition(50);
   }
 
-  /* Abas do Comparador de Obras */
   const tabButtons = document.querySelectorAll('.works-tab-nav .tab-btn');
-  const afterCaption = document.getElementById('after-caption');
-  const beforeCaption = document.getElementById('before-caption');
   const compLocation = document.getElementById('comp-location');
   const compWorktype = document.getElementById('comp-worktype');
+  const compImgBefore = document.getElementById('comp-img-before');
+  const compImgAfter = document.getElementById('comp-img-after');
 
   const worksData = {
     'work-1': {
       before: 'Fachada com descascamento, fungos e trincas de dilatação',
       after: 'Fachada totalmente restaurada, impermeabilizada e pintada',
-      location: 'Obra 01: Edifício residencial em SC',
+      location: 'Edifício residencial em SC',
       worktype: 'Tratamento de trincas, selador acrílico e pintura airless',
       beforeImg: 'assets/fotos/obra-antes.webp?v=3',
       afterImg: 'assets/fotos/obra-depois.webp?v=3'
@@ -345,7 +227,7 @@ document.addEventListener('DOMContentLoaded', () => {
     'work-2': {
       before: 'Telhado cerâmico desgastado por umidade, fungos e intempéries',
       after: 'Telhado limpo, recuperado e protegido com resina impermeabilizante',
-      location: 'Obra 02: Residência no litoral',
+      location: 'Residência no litoral',
       worktype: 'Lavagem técnica de alta pressão e aplicação de resina hidrorrepelente',
       beforeImg: 'assets/fotos/obra-telhado-antes.webp?v=3',
       afterImg: 'assets/fotos/obra-telhado-depois.webp?v=3'
@@ -353,15 +235,12 @@ document.addEventListener('DOMContentLoaded', () => {
     'work-3': {
       before: 'Parede interna preparada com fita e fundo selador',
       after: 'Parede decorativa finalizada em cimento queimado e efeito corten',
-      location: 'Obra 03: Living residencial contemporâneo',
+      location: 'Living residencial contemporâneo',
       worktype: 'Aplicação técnica de efeito decorativo artesanal com proteção',
       beforeImg: 'assets/fotos/obra-cimento-antes.webp?v=3',
       afterImg: 'assets/fotos/obra-cimento-depois.webp?v=3'
     }
   };
-
-  const compImgBefore = document.getElementById('comp-img-before');
-  const compImgAfter = document.getElementById('comp-img-after');
 
   tabButtons.forEach(btn => {
     btn.addEventListener('click', () => {
@@ -377,8 +256,6 @@ document.addEventListener('DOMContentLoaded', () => {
       btn.setAttribute('aria-selected', 'true');
 
       const data = worksData[target];
-      if (beforeCaption) beforeCaption.textContent = data.before;
-      if (afterCaption) afterCaption.textContent = data.after;
       if (compLocation) compLocation.textContent = data.location;
       if (compWorktype) compWorktype.textContent = data.worktype;
       if (compImgBefore && data.beforeImg) {
@@ -390,16 +267,63 @@ document.addEventListener('DOMContentLoaded', () => {
         compImgAfter.alt = data.after;
       }
 
-      // Reseta para 50% para permitir comparacao imediata
       setSliderPosition(50);
     });
   });
 
   /* ==========================================================================
-     4. ANIMACOES DISCRETAS DE SCROLL (Fade com 8px de deslocamento)
+     4. CONFIGURADOR INTERATIVO DE ORCAMENTO
+     ========================================================================== */
+  const tipoPills = document.querySelectorAll('#lead-tipo-options .option-pill');
+  const servicoPills = document.querySelectorAll('#lead-servico-options .option-pill');
+  const cidadeSelect = document.getElementById('lead-cidade-select');
+  const leadSubmitWa = document.getElementById('lead-submit-wa');
+
+  let leadState = {
+    tipo: 'Condomínio / Prédio',
+    servico: 'Restauração de fachada',
+    cidade: 'Itajaí'
+  };
+
+  function updateLeadWaLink() {
+    if (!leadSubmitWa) return;
+    const msg = `Olá! Vim pelo site da JA Pinturas. Gostaria de um orçamento para ${leadState.tipo} (serviço: ${leadState.servico}) em ${leadState.cidade}.`;
+    leadSubmitWa.href = WA_BASE + encodeURIComponent(msg);
+    leadSubmitWa.setAttribute('data-service-name', leadState.servico);
+  }
+
+  tipoPills.forEach(pill => {
+    pill.addEventListener('click', () => {
+      tipoPills.forEach(p => p.classList.remove('is-active'));
+      pill.classList.add('is-active');
+      leadState.tipo = pill.getAttribute('data-value') || leadState.tipo;
+      updateLeadWaLink();
+    });
+  });
+
+  servicoPills.forEach(pill => {
+    pill.addEventListener('click', () => {
+      servicoPills.forEach(p => p.classList.remove('is-active'));
+      pill.classList.add('is-active');
+      leadState.servico = pill.getAttribute('data-value') || leadState.servico;
+      updateLeadWaLink();
+    });
+  });
+
+  if (cidadeSelect) {
+    cidadeSelect.addEventListener('change', () => {
+      leadState.cidade = cidadeSelect.value || 'Itajaí';
+      updateLeadWaLink();
+    });
+  }
+
+  updateLeadWaLink();
+
+  /* ==========================================================================
+     5. ANIMACOES DISCRETAS DE SCROLL
      ========================================================================== */
   const revealElements = document.querySelectorAll(
-    '.section-heading-block, .service-row, .tech-card, .audience-col, .process-step, .testimonial-card, .gallery-item'
+    '.highlight-card, .service-visual-card, .gallery-tile, .testimonial-card'
   );
 
   revealElements.forEach(el => el.classList.add('reveal-on-scroll'));
@@ -413,8 +337,8 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       });
     }, {
-      rootMargin: '0px 0px -40px 0px',
-      threshold: 0.1
+      rootMargin: '0px 0px -30px 0px',
+      threshold: 0.08
     });
 
     revealElements.forEach(el => revealObserver.observe(el));
@@ -423,28 +347,25 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ==========================================================================
-     5. RASTREAMENTO DELEGADO DE CLIQUES NO WHATSAPP (Meta Pixel e GA4)
+     6. RASTREAMENTO DELEGADO DE CLIQUES NO WHATSAPP (Meta Pixel e GA4)
      ========================================================================== */
   document.addEventListener('click', (e) => {
     const waLink = e.target.closest('a[href*="wa.me"]');
     if (!waLink) return;
 
     let posicao = 'geral';
-    let servico = 'Geral';
+    let servico = waLink.getAttribute('data-service-name') || 'Geral';
 
     if (waLink.closest('.hero-section')) {
       posicao = 'hero';
-    } else if (waLink.closest('.service-row') || waLink.closest('.services-section')) {
+      const selectedType = waLink.getAttribute('data-selected-type');
+      if (selectedType) servico = selectedType;
+    } else if (waLink.closest('.services-section')) {
       posicao = 'servico';
-      const serviceRow = waLink.closest('.service-row');
-      if (serviceRow) {
-        const nameEl = serviceRow.querySelector('.service-name');
-        if (nameEl && nameEl.textContent) {
-          servico = nameEl.textContent.trim();
-        }
-      }
-    } else if (waLink.closest('.final-cta-section')) {
-      posicao = 'cta_final';
+    } else if (waLink.closest('.works-section')) {
+      posicao = 'comparador';
+    } else if (waLink.closest('.lead-capture-section')) {
+      posicao = 'configurador';
     } else if (waLink.classList.contains('floating-wa-btn') || waLink.closest('.floating-wa-btn')) {
       posicao = 'flutuante';
     } else if (waLink.closest('.site-footer')) {
@@ -453,14 +374,12 @@ document.addEventListener('DOMContentLoaded', () => {
       posicao = 'header';
     }
 
-    // Disparo Meta Pixel (fbq)
     if (typeof window.fbq === 'function') {
       try {
         window.fbq('track', 'Contact', { content_name: servico });
       } catch (_) {}
     }
 
-    // Disparo Google Analytics 4 (gtag)
     if (typeof window.gtag === 'function') {
       try {
         window.gtag('event', 'clique_whatsapp', {

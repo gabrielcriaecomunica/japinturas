@@ -29,13 +29,13 @@
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="assets/logo-ja-symbol.svg">
 
-  <!-- Fontes do Google: Montserrat (Titulos e rotulos) e Inter (Texto corrido) -->
+  <!-- Fontes do Google: Montserrat e Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
 
   <!-- Estilos da Pagina -->
-  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="style.css?v=7">
 
   <!-- Configuracao de Monitoramento: Meta Pixel e Google Analytics 4 (GA4) -->
   <script>
@@ -123,31 +123,30 @@
 </head>
 <body>
 
-  <!-- 1. Cabecalho fixo -->
+  <!-- 1. Cabecalho -->
   <header class="site-header" id="cabecalho">
     <div class="container header-container">
       <a href="#inicio" class="header-logo" aria-label="JA Pinturas Inicio">
         <img src="assets/logo-ja.svg" alt="JA Pinturas" class="logo-image" width="138" height="38">
       </a>
 
-      <nav class="header-nav" id="menu-navegacao" aria-label="Navegacao principal">
+      <nav class="header-nav" id="menu-navegacao" aria-label="Navegação principal">
         <ul class="nav-links">
+          <li><a href="#diferenciais" class="nav-item">Diferenciais</a></li>
+          <li><a href="#obras" class="nav-item">Antes e Depois</a></li>
           <li><a href="#servicos" class="nav-item">Serviços</a></li>
-          <li><a href="#tecnologia" class="nav-item">Tecnologia</a></li>
-          <li><a href="#obras" class="nav-item">Obras</a></li>
-          <li><a href="#como-funciona" class="nav-item">Como funciona</a></li>
-          <li><a href="#contato" class="nav-item">Contato</a></li>
+          <li><a href="#orcamento" class="nav-item">Orçamento</a></li>
         </ul>
         <div class="nav-mobile-footer">
           <a href="https://wa.me/5547992287236?text=Olá!%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20orçamento%20para%20minha%20obra." target="_blank" rel="noopener" class="btn btn-primary btn-block">
-            Pedir orçamento pelo WhatsApp
+            Chamar no WhatsApp
           </a>
           <p class="mobile-contact-info">Litoral e Vale do Itajaí · (47) 99228-7236</p>
         </div>
       </nav>
 
       <div class="header-actions">
-        <a href="https://wa.me/5547992287236?text=Olá!%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20orçamento%20para%20minha%20obra." target="_blank" rel="noopener" class="btn btn-outline-light header-cta">
+        <a href="https://wa.me/5547992287236?text=Olá!%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20orçamento%20para%20minha%20obra." target="_blank" rel="noopener" class="btn btn-header-wa header-cta">
           Pedir orçamento
         </a>
         <button type="button" class="menu-btn" id="btn-menu" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-navegacao">
@@ -159,334 +158,147 @@
   </header>
 
   <main>
-    <!-- 2. Hero -->
+    <!-- 2. Hero Focado em Conversao -->
     <section class="hero-section" id="inicio">
       <div class="container hero-container">
         <div class="hero-content">
-          <div class="section-filet"></div>
-          <p class="section-label label-white">PINTURA E ACABAMENTO TÉCNICO · LITORAL E VALE DO ITAJAÍ</p>
-          <h1 class="hero-title">Obra limpa, prazo cumprido e acabamento de alto padrão.</h1>
-          <p class="hero-subtitle">
-            Pintura e restauração de alto padrão para edifícios, residências e comércios com maquinário técnico: lixamento sem pó, pintura airless e massa mecanizada.
-          </p>
-
-          <div class="hero-buttons">
-            <a href="https://wa.me/5547992287236?text=Olá!%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20orçamento%20para%20minha%20obra." target="_blank" rel="noopener" class="btn btn-solid-white">
-              Pedir orçamento no WhatsApp
-            </a>
-            <a href="#servicos" class="hero-text-link">
-              Ver serviços <span class="link-arrow">↓</span>
-            </a>
+          <div class="hero-badge">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span>Litoral e Vale do Itajaí, SC</span>
           </div>
 
-          <!-- Faixa com tres dados curtos -->
-          <div class="hero-metrics-strip">
-            <div class="hero-metric-item" id="metric-anos" style="display: none;">
-              <span class="metric-value" id="val-anos"></span>
-              <span class="metric-caption">anos de mercado</span>
+          <h1 class="hero-title">Pintura de alto padrão, sem sujeira e no prazo.</h1>
+
+          <p class="hero-subtitle">
+            Restauração de fachadas, casas e comércios com lixamento zero pó e pintura airless mecanizada.
+          </p>
+
+          <!-- Seletor rapido de tipo de obra para iniciar conversa direto -->
+          <div class="hero-quick-quote" aria-label="Inicie seu orçamento rápido">
+            <span class="quick-quote-label">Qual é a sua obra? Toque e chame nossa equipe:</span>
+            <div class="quick-quote-chips" id="hero-type-chips">
+              <button type="button" class="quick-chip is-selected" data-type="Condomínio ou Prédio">Prédio / Condomínio</button>
+              <button type="button" class="quick-chip" data-type="Casa ou Sobrado">Casa / Residência</button>
+              <button type="button" class="quick-chip" data-type="Comércio ou Galpão">Comércio / Galpão</button>
             </div>
-            <div class="hero-metric-item" id="metric-obras" style="display: none;">
-              <span class="metric-value" id="val-obras"></span>
-              <span class="metric-caption">obras entregues</span>
+            <div class="hero-cta-row">
+              <a href="https://wa.me/5547992287236?text=Olá!%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20orçamento%20para%20Condomínio%20ou%20Prédio." target="_blank" rel="noopener" class="btn btn-solid-white hero-main-wa" id="hero-wa-btn">
+                Orçar para Condomínio no WhatsApp
+              </a>
+              <a href="#obras" class="hero-anchor-link">
+                Ver antes e depois <span aria-hidden="true">↓</span>
+              </a>
             </div>
-            <div class="hero-metric-item" id="metric-nr35">
-              <span class="metric-value">NR-35</span>
-              <span class="metric-caption">equipe habilitada</span>
-            </div>
+          </div>
+
+          <div class="hero-trust-row">
+            <span class="trust-pill">Equipe NR-35</span>
+            <span class="trust-sep" aria-hidden="true">·</span>
+            <span class="trust-pill">Visita técnica agendada</span>
+            <span class="trust-sep" aria-hidden="true" id="hero-sep-extra" style="display: none;">·</span>
+            <span class="trust-pill" id="metric-anos" style="display: none;"><strong id="val-anos"></strong> anos</span>
+            <span class="trust-pill" id="metric-obras" style="display: none;"><strong id="val-obras"></strong> obras</span>
           </div>
         </div>
 
         <div class="hero-media">
-          <div class="diagonal-frame">
-            <img src="assets/fotos/hero-fachada.webp?v=3" alt="Fachada imponente de complexo residencial entregue pela JA Pinturas em SC" class="hero-photo-img" loading="eager" width="1200" height="900">
+          <div class="hero-photo-card">
+            <img src="assets/fotos/hero-fachada.webp?v=3" alt="Fachada residencial entregue pela JA Pinturas em Santa Catarina" class="hero-photo-img" loading="eager" width="1200" height="900">
+            <div class="hero-photo-overlay">
+              <div class="photo-overlay-badge">
+                <span class="overlay-title">Obra real JA Pinturas</span>
+                <span class="overlay-sub">Pintura predial e restauração de fachada</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 3. Servicos (Secao Principal) -->
-    <section class="services-section" id="servicos">
+    <!-- 3. Diferenciais em Destaque (Compacto e Visual) -->
+    <section class="highlights-section" id="diferenciais">
       <div class="container">
-        <div class="section-heading-block">
-          <div class="section-filet"></div>
-          <p class="section-label">01 · SERVIÇOS</p>
-          <h2 class="section-title">Seis serviços, um padrão de entrega.</h2>
-          <p class="section-intro">
-            Atendimento técnico especializado para condomínios, construtoras e residências.
+        <div class="section-header-split">
+          <div>
+            <span class="eyebrow-tag">Por que a JA Pinturas</span>
+            <h2 class="section-title">Tecnologia que protege seu imóvel e agiliza a entrega.</h2>
+          </div>
+          <p class="section-aside-text">
+            Chega de obra demorada e casa tomada por poeira. Trabalhamos com maquinário industrial de ponta.
           </p>
         </div>
 
-        <div class="services-editorial-layout">
-          <div class="services-content-col">
-            <!-- Grupo A: Obras grandes e fachadas -->
-            <div class="services-group">
-              <div class="group-header">
-                <span class="group-tag">GRUPO A</span>
-                <h3 class="group-title">Obras grandes e fachadas</h3>
-              </div>
-
-              <!-- Servico 01 -->
-              <article class="service-row is-active is-open" data-service="1" data-photo="Restauração e pintura de fachada predial concluída em SC" data-detail="Tratamento preventivo contra maresia, recuperação de fissuras e acabamento elástico de longa duração." data-img="assets/fotos/restauracao-edificios.jpg?v=3">
-                <div class="service-row-summary" tabindex="0" role="button" aria-expanded="true">
-                  <span class="service-number">01</span>
-                  <div class="service-meta">
-                    <h4 class="service-name">Restauração de edifícios</h4>
-                    <p class="service-desc">Recuperação de fachadas, reboco e pintura externa com acabamento durável que protege a estrutura e valoriza o imóvel.</p>
-                  </div>
-                  <span class="row-accordion-icon" aria-hidden="true">+</span>
-                </div>
-                <div class="service-row-body">
-                  <div class="service-mobile-photo">
-                    <figure class="service-real-photo-wrap">
-                      <img src="assets/fotos/restauracao-edificios.jpg?v=3" alt="Fachada de edifício residencial restaurada e pintada pela equipe JA Pinturas em SC" class="service-real-img" loading="eager" width="633" height="1024">
-                    </figure>
-                  </div>
-                  <a href="https://wa.me/5547992287236?text=Olá!%20Vim%20pelo%20site%20e%20quero%20um%20orçamento%20de%20Restauração%20de%20edifícios." target="_blank" rel="noopener" class="service-action-link">
-                    Pedir orçamento deste serviço →
-                  </a>
-                </div>
-              </article>
-
-              <!-- Servico 02 -->
-              <article class="service-row" data-service="2" data-photo="Aplicação técnica de tinta com equipamento airless de alta pressão" data-detail="Filme uniforme de tinta sem marcas de rolo, velocidade até 4x superior e economia real de insumos." data-img="assets/fotos/servico-airless.webp?v=3">
-                <div class="service-row-summary" tabindex="0" role="button" aria-expanded="false">
-                  <span class="service-number">02</span>
-                  <div class="service-meta">
-                    <h4 class="service-name">Pintura airless</h4>
-                    <p class="service-desc">Aplicação em alta pressão com camada uniforme, alta velocidade de execução e sem marcas de rolo.</p>
-                  </div>
-                  <span class="row-accordion-icon" aria-hidden="true">+</span>
-                </div>
-                <div class="service-row-body">
-                  <div class="service-mobile-photo">
-                    <figure class="service-real-photo-wrap">
-                      <img src="assets/fotos/servico-airless.webp?v=3" alt="Aplicação de tinta com pistola airless de alta pressão e acabamento uniforme sem marcas" class="service-real-img" loading="lazy" width="800" height="600">
-                    </figure>
-                  </div>
-                  <a href="https://wa.me/5547992287236?text=Olá!%20Vim%20pelo%20site%20e%20quero%20um%20orçamento%20de%20Pintura%20airless." target="_blank" rel="noopener" class="service-action-link">
-                    Pedir orçamento deste serviço →
-                  </a>
-                </div>
-              </article>
-
-              <!-- Servico 03 -->
-              <article class="service-row" data-service="3" data-photo="Projeção de massa corrida mecanizada em paredes internas de grande porte" data-detail="Aplicação regular de massa niveladora para posterior lixamento técnico livre de poeira." data-img="assets/fotos/servico-massa-mecanizada.webp?v=3">
-                <div class="service-row-summary" tabindex="0" role="button" aria-expanded="false">
-                  <span class="service-number">03</span>
-                  <div class="service-meta">
-                    <h4 class="service-name">Massa corrida mecanizada</h4>
-                    <p class="service-desc">Aplicação contínua por máquina para nivelamento preciso e redução expressiva de prazo em grandes áreas.</p>
-                  </div>
-                  <span class="row-accordion-icon" aria-hidden="true">+</span>
-                </div>
-                <div class="service-row-body">
-                  <div class="service-mobile-photo">
-                    <figure class="service-real-photo-wrap">
-                      <img src="assets/fotos/servico-massa-mecanizada.webp?v=3" alt="Equipamento Max Massa de projeção mecanizada pronto para aplicação contínua em obra" class="service-real-img" loading="lazy" width="800" height="600">
-                    </figure>
-                  </div>
-                  <a href="https://wa.me/5547992287236?text=Olá!%20Vim%20pelo%20site%20e%20quero%20um%20orçamento%20de%20Massa%20corrida%20mecanizada." target="_blank" rel="noopener" class="service-action-link">
-                    Pedir orçamento deste serviço →
-                  </a>
-                </div>
-              </article>
+        <div class="highlights-grid">
+          <article class="highlight-card">
+            <div class="highlight-img-wrap">
+              <img src="assets/fotos/tec-mirka.webp?v=3" alt="Lixadeira Mirka com aspiração acoplada zero pó" class="highlight-img" loading="lazy" width="800" height="500">
+              <span class="highlight-tag">Obra Limpa</span>
             </div>
-
-            <!-- Grupo B: Acabamento e ambientes -->
-            <div class="services-group">
-              <div class="group-header">
-                <span class="group-tag">GRUPO B</span>
-                <h3 class="group-title">Acabamento e ambientes</h3>
-              </div>
-
-              <!-- Servico 04 -->
-              <article class="service-row" data-service="4" data-photo="Detalhe de textura projetada com acabamento regular e hidrorrepelente" data-detail="Camada protetora texturizada resistente ao impacto climático e intempéries do litoral." data-img="assets/fotos/servico-textura-projetada.webp?v=3">
-                <div class="service-row-summary" tabindex="0" role="button" aria-expanded="false">
-                  <span class="service-number">04</span>
-                  <div class="service-meta">
-                    <h4 class="service-name">Textura projetada</h4>
-                    <p class="service-desc">Relevo uniforme por projeção mecânica com alta proteção contra intempéries e maresia.</p>
-                  </div>
-                  <span class="row-accordion-icon" aria-hidden="true">+</span>
-                </div>
-                <div class="service-row-body">
-                  <div class="service-mobile-photo">
-                    <figure class="service-real-photo-wrap">
-                      <img src="assets/fotos/servico-textura-projetada.webp?v=3" alt="Residência de alto padrão com textura projetada e pintura técnica de fachadas" class="service-real-img" loading="lazy" width="800" height="600">
-                    </figure>
-                  </div>
-                  <a href="https://wa.me/5547992287236?text=Olá!%20Vim%20pelo%20site%20e%20quero%20um%20orçamento%20de%20Textura%20projetada." target="_blank" rel="noopener" class="service-action-link">
-                    Pedir orçamento deste serviço →
-                  </a>
-                </div>
-              </article>
-
-              <!-- Servico 05 -->
-              <article class="service-row" data-service="5" data-photo="Parede de sala com acabamento técnico em cimento queimado fosco" data-detail="Estética monolítica artesanal com selamento contra manchas e acabamento aveludado." data-img="assets/fotos/servico-cimento-queimado.webp?v=3">
-                <div class="service-row-summary" tabindex="0" role="button" aria-expanded="false">
-                  <span class="service-number">05</span>
-                  <div class="service-meta">
-                    <h4 class="service-name">Cimento queimado</h4>
-                    <p class="service-desc">Acabamento contemporâneo e sofisticado para salas, paredes de destaque e fachadas.</p>
-                  </div>
-                  <span class="row-accordion-icon" aria-hidden="true">+</span>
-                </div>
-                <div class="service-row-body">
-                  <div class="service-mobile-photo">
-                    <figure class="service-real-photo-wrap">
-                      <img src="assets/fotos/servico-cimento-queimado.webp?v=3" alt="Living residencial com acabamento decorativo em efeito corten e cimento queimado fosco" class="service-real-img" loading="lazy" width="800" height="600">
-                    </figure>
-                  </div>
-                  <a href="https://wa.me/5547992287236?text=Olá!%20Vim%20pelo%20site%20e%20quero%20um%20orçamento%20de%20Cimento%20queimado." target="_blank" rel="noopener" class="service-action-link">
-                    Pedir orçamento deste serviço →
-                  </a>
-                </div>
-              </article>
-
-              <!-- Servico 06 -->
-              <article class="service-row" data-service="6" data-photo="Lixadeira orbital Mirka conectada ao aspirador industrial durante preparação" data-detail="Sem dispersão de pó em móveis, aparelhos de ar-condicionado ou eletrônicos no imóvel." data-img="assets/fotos/servico-mirka-zero-po.webp?v=3">
-                <div class="service-row-summary" tabindex="0" role="button" aria-expanded="false">
-                  <span class="service-number">06</span>
-                  <div class="service-meta">
-                    <h4 class="service-name">Lixamento Mirka zero pó</h4>
-                    <p class="service-desc">Lixamento técnico com aspiração acoplada, mantendo o ambiente limpo mesmo com o imóvel ocupado.</p>
-                  </div>
-                  <span class="row-accordion-icon" aria-hidden="true">+</span>
-                </div>
-                <div class="service-row-body">
-                  <div class="service-mobile-photo">
-                    <figure class="service-real-photo-wrap">
-                      <img src="assets/fotos/servico-mirka-zero-po.webp?v=3" alt="Sistema de lixamento aspirado Mirka com extrator de pó industrial em obra limpa" class="service-real-img" loading="lazy" width="800" height="600">
-                    </figure>
-                  </div>
-                  <a href="https://wa.me/5547992287236?text=Olá!%20Vim%20pelo%20site%20e%20quero%20um%20orçamento%20de%20Lixamento%20Mirka%20zero%20pó." target="_blank" rel="noopener" class="service-action-link">
-                    Pedir orçamento deste serviço →
-                  </a>
-                </div>
-              </article>
+            <div class="highlight-body">
+              <h3 class="highlight-title">Lixamento Mirka Zero Pó</h3>
+              <p class="highlight-desc">O pó é aspirado direto na fonte. Seu imóvel permanece limpo durante toda a preparação.</p>
             </div>
-          </div>
+          </article>
 
-          <!-- Desktop Preview Sticky Panel -->
-          <aside class="services-preview-panel" aria-hidden="true">
-            <div class="preview-sticky-wrapper">
-              <div class="preview-box">
-                <div class="preview-media-container" id="preview-media-container">
-                  <figure class="service-real-photo-wrap" id="preview-figure">
-                    <img src="assets/fotos/restauracao-edificios.jpg?v=3" alt="Restauração e pintura de fachada predial concluída em SC" class="preview-real-img" id="preview-img" width="633" height="1024">
-                    <span class="preview-service-code" id="preview-code">01</span>
-                  </figure>
-                  <div class="photo-placeholder preview-image-placeholder" id="preview-placeholder" style="display: none;">
-                    <span class="preview-service-code" id="placeholder-code">01</span>
-                  </div>
-                </div>
-                <div class="preview-caption-block">
-                  <span class="preview-note-title">DETALHE OPERACIONAL</span>
-                  <p class="preview-note-text" id="preview-note">Tratamento preventivo contra maresia, recuperação de fissuras e acabamento elástico de longa duração.</p>
-                </div>
-              </div>
+          <article class="highlight-card">
+            <div class="highlight-img-wrap">
+              <img src="assets/fotos/tec-airless.webp?v=3" alt="Equipamento profissional de pintura airless de alta pressão" class="highlight-img" loading="lazy" width="800" height="500">
+              <span class="highlight-tag">Até 4x mais rápido</span>
             </div>
-          </aside>
+            <div class="highlight-body">
+              <h3 class="highlight-title">Pintura Airless de Alta Pressão</h3>
+              <p class="highlight-desc">Camada uniforme sem marcas de rolo, cobertura superior e redução de tempo de andaimes.</p>
+            </div>
+          </article>
+
+          <article class="highlight-card">
+            <div class="highlight-img-wrap">
+              <img src="assets/fotos/tec-massa-mecanizada.webp?v=3" alt="Projeção mecanizada de massa corrida em obra" class="highlight-img" loading="lazy" width="800" height="500">
+              <span class="highlight-tag">Nivelamento Preciso</span>
+            </div>
+            <div class="highlight-body">
+              <h3 class="highlight-title">Massa Corrida Mecanizada</h3>
+              <p class="highlight-desc">Aplicação contínua por máquina para paredes alinhadas e menor prazo em grandes metragens.</p>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- 4. Tecnologia que faz diferenca -->
-    <section class="tech-section" id="tecnologia">
-      <div class="container">
-        <div class="section-heading-block light-heading">
-          <div class="section-filet filet-white"></div>
-          <p class="section-label label-white">02 · TECNOLOGIA</p>
-          <h2 class="section-title text-white">O equipamento muda o resultado.</h2>
-          <p class="section-intro text-dim">
-            Ferramental profissional para acabamento uniforme, prazo reduzido e obra limpa.
-          </p>
-        </div>
-
-        <div class="tech-grid">
-          <!-- Bloco 1: Mirka zero po -->
-          <div class="tech-card">
-            <div class="tech-photo-wrap">
-              <img src="assets/fotos/tec-mirka.webp?v=3" alt="Lixadeira orbital profissional Mirka LEROS com tecnologia de aspiração integrada" class="tech-real-img" loading="lazy" width="800" height="500">
-            </div>
-            <div class="tech-info">
-              <h3 class="tech-name">Mirka zero pó</h3>
-              <p class="tech-desc">
-                Aspiração na fonte: sua casa ou comércio continua limpo durante a preparação.
-              </p>
-            </div>
-          </div>
-
-          <!-- Bloco 2: Airless -->
-          <div class="tech-card">
-            <div class="tech-photo-wrap">
-              <img src="assets/fotos/tec-airless.webp?v=3" alt="Bomba airless profissional Stone Hammer X5000 para pulverização contínua de alto rendimento" class="tech-real-img" loading="lazy" width="800" height="500">
-            </div>
-            <div class="tech-info">
-              <h3 class="tech-name">Airless</h3>
-              <p class="tech-desc">
-                Alta pressão e camada homogênea sem marcas de rolo, com alto rendimento em grandes metragens.
-              </p>
-            </div>
-          </div>
-
-          <!-- Bloco 3: Massa mecanizada -->
-          <div class="tech-card">
-            <div class="tech-photo-wrap">
-              <img src="assets/fotos/tec-massa-mecanizada.webp?v=3" alt="Máquina de projeção mecanizada Max Massa em operação técnica no canteiro de obras" class="tech-real-img" loading="lazy" width="800" height="500">
-            </div>
-            <div class="tech-info">
-              <h3 class="tech-name">Massa mecanizada</h3>
-              <p class="tech-desc">
-                Projeção contínua para nivelamento uniforme e redução expressiva no prazo da obra.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. Obras realizadas -->
+    <!-- 4. Antes e Depois + Galeria Real (Centro de Prova Visual) -->
     <section class="works-section" id="obras">
       <div class="container">
-        <div class="section-heading-block">
-          <div class="section-filet"></div>
-          <p class="section-label">03 · OBRAS</p>
-          <h2 class="section-title">Antes e depois.</h2>
-          <p class="section-intro">
-            Arraste para comparar o estado inicial com a entrega final da JA Pinturas.
-          </p>
+        <div class="section-header-split">
+          <div>
+            <span class="eyebrow-tag">Resultados Reais</span>
+            <h2 class="section-title">Veja a transformação antes de contratar.</h2>
+          </div>
+          <div class="works-tab-nav" role="tablist" aria-label="Selecionar obra para comparação">
+            <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-target="work-1">
+              Fachada predial
+            </button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-target="work-2">
+              Telhado e resina
+            </button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-target="work-3">
+              Cimento queimado
+            </button>
+          </div>
         </div>
 
-        <!-- Seletor de Obras para o comparador -->
-        <div class="works-tab-nav" role="tablist" aria-label="Selecionar obra para comparacao">
-          <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-target="work-1">
-            01 Fachada predial
-          </button>
-          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-target="work-2">
-            02 Telhado e resina
-          </button>
-          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-target="work-3">
-            03 Cimento queimado
-          </button>
-        </div>
-
-        <!-- Componente Comparador Interativo -->
+        <!-- Comparador Interativo -->
         <div class="slider-comparison-box" id="comparador-obras">
           <div class="comparison-visual" id="comparison-stage">
-            <!-- Imagem Depois (Fundo base) -->
             <div class="comp-layer comp-after">
-              <img src="assets/fotos/obra-depois.webp?v=3" alt="Fachada predial totalmente restaurada e pintada com acabamento impecável em branco e grafite" class="comp-real-img" id="comp-img-after" loading="lazy" width="1600" height="1000">
+              <img src="assets/fotos/obra-depois.webp?v=3" alt="Fachada predial restaurada e pintada" class="comp-real-img" id="comp-img-after" loading="lazy" width="1600" height="1000">
               <span class="comp-badge badge-after">DEPOIS</span>
             </div>
 
-            <!-- Imagem Antes (Camada recortada dinamicamente via JS) -->
             <div class="comp-layer comp-before" id="before-layer">
-              <img src="assets/fotos/obra-antes.webp?v=3" alt="Fachada predial antes da restauração com desgaste e lavagem técnica em andamento" class="comp-real-img" id="comp-img-before" loading="lazy" width="1600" height="1000">
+              <img src="assets/fotos/obra-antes.webp?v=3" alt="Fachada predial antes da restauração" class="comp-real-img" id="comp-img-before" loading="lazy" width="1600" height="1000">
               <span class="comp-badge badge-before">ANTES</span>
             </div>
 
-            <!-- Linha e Alca do Slider -->
             <div class="slider-divider" id="slider-handle">
               <div class="slider-handle-line"></div>
               <div class="slider-handle-knob" aria-hidden="true">
@@ -494,238 +306,238 @@
               </div>
             </div>
 
-            <!-- Controle deslizante nativo para acessibilidade por teclado -->
-            <input type="range" min="0" max="100" value="50" class="sr-only-range" id="slider-range-input" aria-label="Controle deslizante de comparacao antes e depois">
+            <input type="range" min="0" max="100" value="50" class="sr-only-range" id="slider-range-input" aria-label="Controle deslizante de comparação antes e depois">
           </div>
 
-          <!-- Legenda editorial da obra exibida -->
           <div class="comparison-caption-footer">
-            <span class="comparison-location" id="comp-location">Obra 01: Edifício residencial em SC</span>
-            <span class="comparison-worktype" id="comp-worktype">Tratamento de trincas, selador acrílico e pintura airless</span>
-          </div>
-        </div>
-
-        <!-- Grade Assimetrica de Galeria (6 fotos com legendas curtas) -->
-        <div class="gallery-heading">
-          <h3 class="gallery-title">Registros de campo</h3>
-          
-        </div>
-
-        <div class="asymmetric-gallery-grid">
-          <!-- Foto 1 -->
-          <div class="gallery-item item-large">
-            <div class="gallery-real-photo-wrap">
-              <img src="assets/fotos/galeria-condominio.webp?v=3" alt="Complexo de edifícios residenciais com pintura externa e paisagismo preservado" class="gallery-real-img" loading="lazy" width="1000" height="625">
+            <div class="comparison-meta">
+              <span class="comparison-location" id="comp-location">Edifício residencial em SC</span>
+              <span class="comparison-worktype" id="comp-worktype">Tratamento de trincas, selador acrílico e pintura airless</span>
             </div>
-            <p class="gallery-caption">Condomínio residencial</p>
-          </div>
-
-          <!-- Foto 2 -->
-          <div class="gallery-item">
-            <div class="gallery-real-photo-wrap">
-              <img src="assets/fotos/galeria-airless-pe-direito.webp?v=3" alt="Pintura técnica de pavilhão comercial e industrial com tecnologia airless" class="gallery-real-img" loading="lazy" width="800" height="500">
-            </div>
-            <p class="gallery-caption">Pintura comercial airless</p>
-          </div>
-
-          <!-- Foto 3 -->
-          <div class="gallery-item">
-            <div class="gallery-real-photo-wrap">
-              <img src="assets/fotos/galeria-cimento-queimado.webp?v=3" alt="Efeito decorativo cimento queimado e corten em parede interna com integração visual" class="gallery-real-img" loading="lazy" width="800" height="500">
-            </div>
-            <p class="gallery-caption">Cimento queimado e corten</p>
-          </div>
-
-          <!-- Foto 4 -->
-          <div class="gallery-item">
-            <div class="gallery-real-photo-wrap">
-              <img src="assets/fotos/galeria-textura.webp?v=3" alt="Detalhe arquitetônico de fachada predial com textura e enquadramento em azul e grafite" class="gallery-real-img" loading="lazy" width="800" height="500">
-            </div>
-            <p class="gallery-caption">Textura e detalhe arquitetônico</p>
-          </div>
-
-          <!-- Foto 5 -->
-          <div class="gallery-item">
-            <div class="gallery-real-photo-wrap">
-              <img src="assets/fotos/galeria-forro.webp?v=3" alt="Tratamento de madeiramento e pintura de pergolado e beiral em residência" class="gallery-real-img" loading="lazy" width="800" height="500">
-            </div>
-            <p class="gallery-caption">Tratamento de madeiramento e forro</p>
-          </div>
-
-          <!-- Foto 6 -->
-          <div class="gallery-item item-wide">
-            <div class="gallery-real-photo-wrap">
-              <img src="assets/fotos/galeria-impermeabilizacao.webp?v=3" alt="Telhado com resina impermeabilizante hidrorrepelente e proteção contra intempéries" class="gallery-real-img" loading="lazy" width="800" height="500">
-            </div>
-            <p class="gallery-caption">Impermeabilização de telhado</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. Como funciona -->
-    <section class="process-section" id="como-funciona">
-      <div class="container">
-        <div class="section-heading-block">
-          <div class="section-filet"></div>
-          <p class="section-label">04 · PROCESSO</p>
-          <h2 class="section-title">Como funciona.</h2>
-          <p class="section-intro">
-            Quatro etapas diretas do primeiro contato à entrega da sua obra.
-          </p>
-        </div>
-
-        <div class="process-timeline">
-          <!-- Passo 01 -->
-          <div class="process-step">
-            <div class="step-num-badge">01</div>
-            <div class="step-content">
-              <h3 class="step-title">Contato pelo WhatsApp</h3>
-              <p class="step-desc">
-                Envie fotos ou a metragem estimada para uma avaliação inicial rápida.
-              </p>
-            </div>
-          </div>
-
-          <!-- Passo 02 -->
-          <div class="process-step">
-            <div class="step-num-badge">02</div>
-            <div class="step-content">
-              <h3 class="step-title">Visita técnica e medição</h3>
-              <p class="step-desc">
-                Avaliamos o local para conferir superfícies, umidade e logística.
-              </p>
-            </div>
-          </div>
-
-          <!-- Passo 03 -->
-          <div class="process-step">
-            <div class="step-num-badge">03</div>
-            <div class="step-content">
-              <h3 class="step-title">Orçamento detalhado</h3>
-              <p class="step-desc">
-                Proposta clara com materiais descritos, cronograma e prazos definidos.
-              </p>
-            </div>
-          </div>
-
-          <!-- Passo 04 -->
-          <div class="process-step">
-            <div class="step-num-badge">04</div>
-            <div class="step-content">
-              <h3 class="step-title">Execução e vistoria final</h3>
-              <p class="step-desc">
-                Isolamento preventivo, aplicação com maquinário técnico e entrega limpa com vistoria.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 8. Confianca -->
-    <section class="trust-section" id="confianca" style="display: none;">
-      <div class="container">
-        <div class="section-heading-block">
-          <div class="section-filet"></div>
-          <p class="section-label">06 · CONFIANÇA</p>
-          <h2 class="section-title">Segurança técnica e compromisso formal.</h2>
-          <p class="section-intro" id="trust-intro">
-            Empresa estruturada para obras de qualquer porte, com segurança e compromisso formal.
-          </p>
-        </div>
-
-        <!-- Grade de Depoimentos (Oculto se vazio na configuracao) -->
-        <div class="testimonials-editorial-grid" id="depoimentos-grid" style="display: none;">
-        </div>
-
-        <!-- Marcas / Condominios atendidos (Oculto se vazio na configuracao) -->
-        <div class="partners-block" id="parceiros-block" style="display: none;">
-          <p class="partners-label">CONDOMÍNIOS E PARCEIROS ATENDIDOS</p>
-          <div class="partners-list" id="parceiros-list">
-          </div>
-        </div>
-
-        <!-- Faixa de Certificacoes e Dados Oficiais -->
-        <div class="compliance-strip">
-          <div class="compliance-item" id="compliance-cnpj" style="display: none;">
-            <span class="compliance-caption">REGULARIDADE FISCAL</span>
-            <strong class="compliance-data" id="compliance-cnpj-val"></strong>
-          </div>
-          <div class="compliance-divider" id="compliance-divider-1" style="display: none;"></div>
-          <div class="compliance-item" id="compliance-garantia" style="display: none;">
-            <span class="compliance-caption">TERMO FORMAL</span>
-            <strong class="compliance-data" id="compliance-garantia-val"></strong>
-          </div>
-          <div class="compliance-divider" id="compliance-divider-2" style="display: none;"></div>
-          <div class="compliance-item" id="compliance-nr">
-            <span class="compliance-caption">SEGURANÇA DO TRABALHO</span>
-            <strong class="compliance-data">Seguro e equipe com NR-35 e NR-18</strong>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 9. Area de atendimento -->
-    <section class="coverage-section" id="cobertura">
-      <div class="container">
-        <div class="coverage-wrapper">
-          <div class="coverage-header">
-            <div class="section-filet"></div>
-            <p class="section-label">05 · COBERTURA</p>
-            <h2 class="section-title">Atendemos o Litoral e o Vale do Itajaí.</h2>
-            <p class="coverage-text">
-              Levamos equipe técnica e maquinário próprio para obras nestas cidades e região:
-            </p>
-          </div>
-
-          <div class="coverage-cities-block">
-            <div class="cities-chips-grid">
-              <span class="city-chip">Itajaí</span>
-              <span class="city-chip">Balneário Camboriú</span>
-              <span class="city-chip">Navegantes</span>
-              <span class="city-chip">Penha</span>
-              <span class="city-chip">Piçarras</span>
-              <span class="city-chip">Itapema</span>
-              <span class="city-chip">Porto Belo</span>
-              <span class="city-chip">Bombinhas</span>
-              <span class="city-chip">Blumenau</span>
-              <span class="city-chip">Brusque</span>
-            </div>
-            <p class="cities-note">
-              Sua obra fica em outra cidade próxima? Fale com a nossa equipe para consultar a disponibilidade.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 10. CTA Final -->
-    <section class="final-cta-section" id="contato">
-      <div class="final-cta-diagonal-decor" aria-hidden="true"></div>
-      <div class="container final-cta-container">
-        <div class="final-cta-content">
-          <div class="section-filet filet-white"></div>
-          <p class="section-label label-white">ATENDIMENTO DIRETO</p>
-          <h2 class="final-cta-title">Vamos conversar sobre a sua obra?</h2>
-          <p class="final-cta-subtitle">
-            Mande fotos ou a metragem pelo WhatsApp e receba um orçamento sem compromisso.
-          </p>
-          <div class="final-cta-buttons">
-            <a href="https://wa.me/5547992287236?text=Olá!%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20orçamento%20para%20minha%20obra." target="_blank" rel="noopener" class="btn btn-solid-white btn-lg">
-              Pedir orçamento no WhatsApp
+            <a href="https://wa.me/5547992287236?text=Olá!%20Vi%20o%20antes%20e%20depois%20no%20site%20e%20quero%20um%20orçamento%20para%20minha%20obra." target="_blank" rel="noopener" class="btn btn-primary btn-sm comparison-cta">
+              Quero esse resultado
             </a>
           </div>
-          <p class="final-cta-microcopy">
-            Resposta ágil em horário comercial · Visitas técnicas com horário agendado
+        </div>
+
+        <!-- Mini Galeria Compacta de Obras Entregues -->
+        <div class="gallery-strip-header">
+          <h3 class="gallery-title">Mais registros de campo</h3>
+          <a href="#orcamento" class="gallery-more-link">Solicitar visita técnica →</a>
+        </div>
+
+        <div class="compact-gallery-grid">
+          <div class="gallery-tile tile-featured">
+            <img src="assets/fotos/galeria-condominio.webp?v=3" alt="Condomínio residencial entregue com pintura externa" class="gallery-tile-img" loading="lazy" width="1000" height="625">
+            <span class="gallery-tile-label">Condomínio residencial</span>
+          </div>
+          <div class="gallery-tile">
+            <img src="assets/fotos/galeria-airless-pe-direito.webp?v=3" alt="Pintura comercial em altura com airless" class="gallery-tile-img" loading="lazy" width="800" height="500">
+            <span class="gallery-tile-label">Pintura comercial airless</span>
+          </div>
+          <div class="gallery-tile">
+            <img src="assets/fotos/galeria-cimento-queimado.webp?v=3" alt="Acabamento em cimento queimado e corten" class="gallery-tile-img" loading="lazy" width="800" height="500">
+            <span class="gallery-tile-label">Cimento queimado e corten</span>
+          </div>
+          <div class="gallery-tile">
+            <img src="assets/fotos/galeria-textura.webp?v=3" alt="Detalhe de textura arquitetônica em fachada" class="gallery-tile-img" loading="lazy" width="800" height="500">
+            <span class="gallery-tile-label">Textura em fachada</span>
+          </div>
+          <div class="gallery-tile">
+            <img src="assets/fotos/galeria-forro.webp?v=3" alt="Tratamento de madeiramento e pergolado" class="gallery-tile-img" loading="lazy" width="800" height="500">
+            <span class="gallery-tile-label">Madeiramento e forro</span>
+          </div>
+          <div class="gallery-tile">
+            <img src="assets/fotos/galeria-impermeabilizacao.webp?v=3" alt="Impermeabilização de telhado residencial" class="gallery-tile-img" loading="lazy" width="800" height="500">
+            <span class="gallery-tile-label">Impermeabilização de telhado</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Especialidades / Servicos (Cards Visuais Limpos) -->
+    <section class="services-section" id="servicos">
+      <div class="container">
+        <div class="section-header-split">
+          <div>
+            <span class="eyebrow-tag">O que fazemos</span>
+            <h2 class="section-title">Soluções sob medida para a sua obra.</h2>
+          </div>
+          <p class="section-aside-text">
+            Clique no serviço desejado para conversar diretamente com a equipe pelo WhatsApp.
           </p>
+        </div>
+
+        <div class="services-cards-grid">
+          <a href="https://wa.me/5547992287236?text=Olá!%20Quero%20um%20orçamento%20de%20Restauração%20de%20edifícios%20e%20fachadas." target="_blank" rel="noopener" class="service-visual-card" data-service-name="Restauração de edifícios">
+            <div class="service-card-photo">
+              <img src="assets/fotos/restauracao-edificios.jpg?v=3" alt="Restauração e pintura de fachada predial em SC" class="service-card-img service-img-portrait" loading="lazy" width="633" height="1024">
+            </div>
+            <div class="service-card-body">
+              <h3 class="service-card-title">Restauração de fachadas</h3>
+              <p class="service-card-desc">Lavagem, tratamento de fissuras e pintura externa para condomínios e prédios.</p>
+              <span class="service-card-cta">Orçar fachada no WhatsApp →</span>
+            </div>
+          </a>
+
+          <a href="https://wa.me/5547992287236?text=Olá!%20Quero%20um%20orçamento%20de%20Pintura%20airless." target="_blank" rel="noopener" class="service-visual-card" data-service-name="Pintura airless">
+            <div class="service-card-photo">
+              <img src="assets/fotos/servico-airless.webp?v=3" alt="Aplicação de pintura airless de alta pressão" class="service-card-img" loading="lazy" width="800" height="600">
+            </div>
+            <div class="service-card-body">
+              <h3 class="service-card-title">Pintura airless</h3>
+              <p class="service-card-desc">Alta produtividade e filme uniforme sem marcas para grandes superfícies.</p>
+              <span class="service-card-cta">Orçar airless no WhatsApp →</span>
+            </div>
+          </a>
+
+          <a href="https://wa.me/5547992287236?text=Olá!%20Quero%20um%20orçamento%20de%20Massa%20corrida%20mecanizada." target="_blank" rel="noopener" class="service-visual-card" data-service-name="Massa corrida mecanizada">
+            <div class="service-card-photo">
+              <img src="assets/fotos/servico-massa-mecanizada.webp?v=3" alt="Massa corrida aplicada com máquina em vazão contínua" class="service-card-img" loading="lazy" width="800" height="600">
+            </div>
+            <div class="service-card-body">
+              <h3 class="service-card-title">Massa mecanizada</h3>
+              <p class="service-card-desc">Nivelamento rápido e regular para obras residenciais e construtoras.</p>
+              <span class="service-card-cta">Orçar massa no WhatsApp →</span>
+            </div>
+          </a>
+
+          <a href="https://wa.me/5547992287236?text=Olá!%20Quero%20um%20orçamento%20de%20Lixamento%20Mirka%20zero%20pó." target="_blank" rel="noopener" class="service-visual-card" data-service-name="Lixamento Mirka zero pó">
+            <div class="service-card-photo">
+              <img src="assets/fotos/servico-mirka-zero-po.webp?v=3" alt="Lixamento sem pó Mirka em imóvel ocupado" class="service-card-img" loading="lazy" width="800" height="600">
+            </div>
+            <div class="service-card-body">
+              <h3 class="service-card-title">Lixamento zero pó</h3>
+              <p class="service-card-desc">Preparação sem sujeira no ar, ideal para imóveis com moradores ou em operação.</p>
+              <span class="service-card-cta">Orçar obra limpa no WhatsApp →</span>
+            </div>
+          </a>
+
+          <a href="https://wa.me/5547992287236?text=Olá!%20Quero%20um%20orçamento%20de%20Textura%20projetada." target="_blank" rel="noopener" class="service-visual-card" data-service-name="Textura projetada">
+            <div class="service-card-photo">
+              <img src="assets/fotos/servico-textura-projetada.webp?v=3" alt="Textura projetada externa resistente à maresia" class="service-card-img" loading="lazy" width="800" height="600">
+            </div>
+            <div class="service-card-body">
+              <h3 class="service-card-title">Textura projetada</h3>
+              <p class="service-card-desc">Acabamento hidrorepelente e resistente ao clima do litoral catarinense.</p>
+              <span class="service-card-cta">Orçar textura no WhatsApp →</span>
+            </div>
+          </a>
+
+          <a href="https://wa.me/5547992287236?text=Olá!%20Quero%20um%20orçamento%20de%20Cimento%20queimado." target="_blank" rel="noopener" class="service-visual-card" data-service-name="Cimento queimado">
+            <div class="service-card-photo">
+              <img src="assets/fotos/servico-cimento-queimado.webp?v=3" alt="Acabamento decorativo em cimento queimado" class="service-card-img" loading="lazy" width="800" height="600">
+            </div>
+            <div class="service-card-body">
+              <h3 class="service-card-title">Cimento queimado</h3>
+              <p class="service-card-desc">Efeitos decorativos modernos para salas, fachadas e espaços comerciais.</p>
+              <span class="service-card-cta">Orçar efeito no WhatsApp →</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Secao Opcional de Confianca (Exibida automaticamente se houver dados reais no script.js) -->
+    <section class="trust-section" id="confianca" style="display: none;">
+      <div class="container">
+        <div class="section-header-split">
+          <div>
+            <span class="eyebrow-tag">Confiança</span>
+            <h2 class="section-title">Quem já contratou recomenda.</h2>
+          </div>
+          <p class="section-aside-text" id="trust-intro">
+            Avaliações de clientes atendidos no Litoral e Vale do Itajaí.
+          </p>
+        </div>
+
+        <div class="testimonials-editorial-grid" id="depoimentos-grid" style="display: none;"></div>
+        <div class="partners-block" id="parceiros-block" style="display: none;">
+          <p class="partners-label">CONDOMÍNIOS E PARCEIROS ATENDIDOS</p>
+          <div class="partners-list" id="parceiros-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Central de Conversao / Orcamento Rapido no WhatsApp -->
+    <section class="lead-capture-section" id="orcamento">
+      <div class="container lead-capture-container">
+        <div class="lead-info-col">
+          <span class="eyebrow-tag eyebrow-light">Atendimento Direto</span>
+          <h2 class="lead-title">Peça seu orçamento em menos de 1 minuto.</h2>
+          <p class="lead-subtitle">
+            Não precisa preencher formulários longos. Selecione o perfil da sua obra ao lado e fale diretamente com nossa equipe técnica no WhatsApp.
+          </p>
+
+          <ul class="lead-benefits-list">
+            <li>Avaliação rápida por fotos, vídeo ou metragem aproximada</li>
+            <li>Visita técnica presencial agendada sem compromisso</li>
+            <li>Equipe própria certificada com NR-35 e NR-18</li>
+          </ul>
+
+          <div class="coverage-inline-box">
+            <span class="coverage-inline-title">Cidades atendidas em SC:</span>
+            <p class="coverage-inline-cities">
+              Itajaí · Balneário Camboriú · Navegantes · Penha · Piçarras · Itapema · Porto Belo · Bombinhas · Blumenau · Brusque e região
+            </p>
+          </div>
+        </div>
+
+        <div class="lead-card-col">
+          <div class="lead-configurator-card">
+            <h3 class="configurator-heading">Monte sua solicitação</h3>
+
+            <div class="config-field">
+              <label class="config-label">1. Tipo de imóvel</label>
+              <div class="config-options" id="lead-tipo-options">
+                <button type="button" class="option-pill is-active" data-value="Condomínio / Prédio">Condomínio / Prédio</button>
+                <button type="button" class="option-pill" data-value="Casa / Residência">Casa / Residência</button>
+                <button type="button" class="option-pill" data-value="Comércio / Galpão">Comércio / Galpão</button>
+              </div>
+            </div>
+
+            <div class="config-field">
+              <label class="config-label">2. Serviço principal</label>
+              <div class="config-options" id="lead-servico-options">
+                <button type="button" class="option-pill is-active" data-value="Restauração de fachada">Restauração de fachada</button>
+                <button type="button" class="option-pill" data-value="Pintura airless">Pintura airless</button>
+                <button type="button" class="option-pill" data-value="Massa / Lixamento zero pó">Massa / Zero pó</button>
+                <button type="button" class="option-pill" data-value="Textura / Cimento queimado">Textura / Efeitos</button>
+              </div>
+            </div>
+
+            <div class="config-field">
+              <label for="lead-cidade-select" class="config-label">3. Cidade da obra</label>
+              <select id="lead-cidade-select" class="config-select">
+                <option value="Itajaí">Itajaí</option>
+                <option value="Balneário Camboriú">Balneário Camboriú</option>
+                <option value="Itapema">Itapema</option>
+                <option value="Navegantes">Navegantes</option>
+                <option value="Penha">Penha</option>
+                <option value="Piçarras">Piçarras</option>
+                <option value="Porto Belo">Porto Belo</option>
+                <option value="Bombinhas">Bombinhas</option>
+                <option value="Blumenau">Blumenau</option>
+                <option value="Brusque">Brusque</option>
+                <option value="outra cidade da região">Outra cidade da região</option>
+              </select>
+            </div>
+
+            <a href="https://wa.me/5547992287236?text=Olá!%20Vim%20pelo%20site%20da%20JA%20Pinturas.%20Gostaria%20de%20um%20orçamento%20para%20Condomínio%20/%20Prédio%20(serviço:%20Restauração%20de%20fachada)%20em%20Itajaí." target="_blank" rel="noopener" class="btn btn-wa-submit" id="lead-submit-wa">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"></path>
+              </svg>
+              <span>Iniciar conversa no WhatsApp</span>
+            </a>
+            <p class="config-note">Resposta rápida em horário comercial (Segunda a Sábado)</p>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- 11. Rodape -->
-  <footer class="site-footer">
+  <!-- 7. Rodape -->
+  <footer class="site-footer" id="contato">
     <div class="container footer-container">
       <div class="footer-top">
         <div class="footer-brand-col">
@@ -733,12 +545,12 @@
             <img src="assets/logo-ja.svg" alt="JA Pinturas" class="footer-logo" width="140" height="38">
           </a>
           <p class="footer-tagline">
-            Pintura e acabamento técnico no Litoral e Vale do Itajaí, SC. Obras prediais, comerciais e residenciais com maquinário profissional.
+            Pintura e acabamento técnico no Litoral e Vale do Itajaí, SC.
           </p>
         </div>
 
         <div class="footer-contact-col">
-          <span class="footer-heading">CANAIS DE CONTATO</span>
+          <span class="footer-heading">CONTATO DIRETO</span>
           <ul class="footer-contact-list">
             <li>
               <span class="contact-label">WhatsApp:</span>
@@ -749,18 +561,18 @@
               <a href="https://instagram.com/j.a_pinturas_litoral" target="_blank" rel="noopener" class="contact-value">@j.a_pinturas_litoral</a>
             </li>
             <li>
-              <span class="contact-label">Atendimento:</span>
-              <span class="contact-value">Segunda a Sábado, 07:30 às 18:00</span>
+              <span class="contact-label">Horário:</span>
+              <span class="contact-value">Seg a Sáb, 07:30 às 18:00</span>
             </li>
           </ul>
         </div>
 
         <div class="footer-legal-col">
-          <span class="footer-heading">DADOS DA EMPRESA</span>
+          <span class="footer-heading">SEGURANÇA E REGIÃO</span>
           <ul class="footer-legal-list">
             <li id="footer-cnpj" style="display: none;"></li>
-            <li>Região: Litoral e Vale do Itajaí · SC</li>
-            <li>Equipe treinada NR-35 e NR-18</li>
+            <li>Litoral e Vale do Itajaí, SC</li>
+            <li>Equipe habilitada NR-35 e NR-18</li>
           </ul>
         </div>
       </div>
@@ -770,13 +582,13 @@
           © 2026 JA Pinturas. Todos os direitos reservados.
         </p>
         <p class="footer-dev">
-          Desenvolvido por <a href="https://github.com/gabrielcriaecomunica" target="_blank" rel="noopener">Gabriel Cria & Comunica</a>
+          Desenvolvido por <a href="https://github.com/gabrielcriaecomunica" target="_blank" rel="noopener">Gabriel Cria &amp; Comunica</a>
         </p>
       </div>
     </div>
   </footer>
 
-  <!-- 12. Botao Flutuante de WhatsApp (Azul Royal, quadrado com cantos levemente arredondados, icone oficial do WhatsApp) -->
+  <!-- Botao Flutuante de WhatsApp (Preservado) -->
   <a href="https://wa.me/5547992287236?text=Olá!%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20orçamento%20para%20minha%20obra." class="floating-wa-btn" target="_blank" rel="noopener" aria-label="Pedir orçamento pelo WhatsApp (47) 99228-7236">
     <svg class="wa-icon-svg" viewBox="0 0 24 24" width="24" height="24" fill="#FFFFFF" aria-hidden="true">
       <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"></path>
@@ -785,6 +597,6 @@
   </a>
 
   <!-- Script da Pagina -->
-  <script src="script.js?v=5"></script>
+  <script src="script.js?v=7"></script>
 </body>
 </html>
