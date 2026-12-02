@@ -126,34 +126,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ==========================================================================
-     2. SELETOR RAPIDO NO HERO
-     ========================================================================== */
-  const heroChips = document.querySelectorAll('#hero-type-chips .quick-chip');
-  const heroWaBtn = document.getElementById('hero-wa-btn');
-
-  if (heroChips.length > 0 && heroWaBtn) {
-    const labelMap = {
-      'Condomínio ou Prédio': 'Orçar Condomínio no WhatsApp',
-      'Casa ou Sobrado': 'Orçar Residência no WhatsApp',
-      'Comércio ou Galpão': 'Orçar Comércio no WhatsApp'
-    };
-
-    heroChips.forEach(chip => {
-      chip.addEventListener('click', () => {
-        heroChips.forEach(c => c.classList.remove('is-selected'));
-        chip.classList.add('is-selected');
-
-        const selectedType = chip.getAttribute('data-type') || 'Condomínio ou Prédio';
-        const msg = `Olá! Vim pelo site e gostaria de um orçamento para ${selectedType}.`;
-        heroWaBtn.href = WA_BASE + encodeURIComponent(msg);
-        heroWaBtn.textContent = labelMap[selectedType] || 'Pedir orçamento no WhatsApp';
-        heroWaBtn.setAttribute('data-selected-type', selectedType);
-      });
-    });
-  }
-
-  /* ==========================================================================
-     3. COMPARADOR INTERATIVO ANTES E DEPOIS
+     2. COMPARADOR INTERATIVO ANTES E DEPOIS
      ========================================================================== */
   const comparisonStage = document.getElementById('comparison-stage');
   const beforeLayer = document.getElementById('before-layer');
