@@ -502,7 +502,7 @@ h1, h2, h3, h4 {
   height: auto;
   aspect-ratio: 4 / 3;
   object-fit: cover;
-  object-position: center bottom;
+  object-position: center center;
   display: block;
 }
 
@@ -1502,7 +1502,7 @@ h1, h2, h3, h4 {
   }
 
   .hero-photo-img {
-    aspect-ratio: 10 / 9;
+    aspect-ratio: 4 / 3;
   }
 
   .comparison-visual {
