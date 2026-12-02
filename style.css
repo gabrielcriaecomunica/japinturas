@@ -1134,9 +1134,13 @@ h1, h2, h3, h4 {
   color: rgba(255, 255, 255, 0.65);
 }
 
-.footer-dev a {
+.footer-copyright a {
   color: var(--color-white);
   font-weight: 500;
+}
+
+.footer-copyright a:hover {
+  text-decoration: underline;
 }
 
 /* ==========================================================================
