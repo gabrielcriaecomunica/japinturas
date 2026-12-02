@@ -296,7 +296,7 @@ document.addEventListener('DOMContentLoaded', () => {
      5. ANIMACOES DISCRETAS DE SCROLL
      ========================================================================== */
   const revealElements = document.querySelectorAll(
-    '.highlight-card, .service-visual-card, .gallery-tile, .testimonial-card'
+    '.highlight-card, .service-visual-card, .testimonial-card'
   );
 
   revealElements.forEach(el => el.classList.add('reveal-on-scroll'));
