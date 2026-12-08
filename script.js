@@ -206,10 +206,10 @@ document.addEventListener('DOMContentLoaded', () => {
       afterImg: 'assets/fotos/obra-telhado-depois.webp?v=3'
     },
     'work-3': {
-      before: 'Parede interna preparada com fita e fundo selador',
-      after: 'Parede decorativa finalizada em cimento queimado e efeito corten',
-      location: 'Living residencial',
-      worktype: 'Cimento queimado e efeito corten',
+      before: 'Parede interna isolada e preparada com fundo selador',
+      after: 'Parede finalizada com pintura airless de acabamento uniforme',
+      location: 'Parede interna residencial',
+      worktype: 'Pintura airless de alto padrão',
       beforeImg: 'assets/fotos/obra-cimento-antes.webp?v=3',
       afterImg: 'assets/fotos/obra-cimento-depois.webp?v=3'
     }
