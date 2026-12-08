@@ -193,7 +193,7 @@ document.addEventListener('DOMContentLoaded', () => {
       before: 'Fachada com descascamento, fungos e trincas de dilatação',
       after: 'Fachada totalmente restaurada, impermeabilizada e pintada',
       location: 'Edifício residencial em SC',
-      worktype: 'Tratamento de trincas, selador acrílico e pintura airless',
+      worktype: 'Restauração completa e pintura de fachada',
       beforeImg: 'assets/fotos/obra-antes.webp?v=3',
       afterImg: 'assets/fotos/obra-depois.webp?v=3'
     },
@@ -201,15 +201,15 @@ document.addEventListener('DOMContentLoaded', () => {
       before: 'Telhado cerâmico desgastado por umidade, fungos e intempéries',
       after: 'Telhado limpo, recuperado e protegido com resina impermeabilizante',
       location: 'Residência no litoral',
-      worktype: 'Lavagem técnica de alta pressão e aplicação de resina hidrorrepelente',
+      worktype: 'Lavagem e impermeabilização de telhado',
       beforeImg: 'assets/fotos/obra-telhado-antes.webp?v=3',
       afterImg: 'assets/fotos/obra-telhado-depois.webp?v=3'
     },
     'work-3': {
       before: 'Parede interna preparada com fita e fundo selador',
       after: 'Parede decorativa finalizada em cimento queimado e efeito corten',
-      location: 'Living residencial contemporâneo',
-      worktype: 'Aplicação técnica de efeito decorativo artesanal com proteção',
+      location: 'Living residencial',
+      worktype: 'Cimento queimado e efeito corten',
       beforeImg: 'assets/fotos/obra-cimento-antes.webp?v=3',
       afterImg: 'assets/fotos/obra-cimento-depois.webp?v=3'
     }
