@@ -207,9 +207,9 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     'work-3': {
       before: 'Parede interna isolada e preparada com fundo selador',
-      after: 'Parede finalizada com pintura airless de acabamento uniforme',
+      after: 'Parede finalizada com efeito aço corten de alto padrão',
       location: 'Parede interna residencial',
-      worktype: 'Pintura airless de alto padrão',
+      worktype: 'Efeito aço corten e acabamento decorativo',
       beforeImg: 'assets/fotos/obra-cimento-antes.webp?v=3',
       afterImg: 'assets/fotos/obra-cimento-depois.webp?v=3'
     }
