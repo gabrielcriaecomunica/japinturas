@@ -1590,20 +1590,32 @@ h1, h2, h3, h4 {
 
 @media (max-width: 390px) {
   .linktree-main {
-    padding-top: 18px;
-    padding-bottom: 18px;
+    padding-top: 14px;
+    padding-bottom: 14px;
   }
 
   .linktree-header {
-    margin-bottom: 14px;
+    margin-bottom: 12px;
+  }
+
+  .linktree-logo-link {
+    margin-bottom: 8px;
   }
 
   .linktree-logo {
-    height: 32px;
+    height: 30px;
+  }
+
+  .linktree-badge {
+    margin-bottom: 8px;
+  }
+
+  .linktree-links {
+    gap: 8px;
   }
 
   .linktree-card {
-    padding: 11px 13px;
+    padding: 10px 13px;
     gap: 10px;
   }
 
@@ -1618,5 +1630,9 @@ h1, h2, h3, h4 {
 
   .linktree-card-text small {
     font-size: 0.73rem;
+  }
+
+  .linktree-footer {
+    margin-top: 14px;
   }
 }
