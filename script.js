@@ -333,6 +333,8 @@ document.addEventListener('DOMContentLoaded', () => {
       posicao = 'hero';
       const selectedType = waLink.getAttribute('data-selected-type');
       if (selectedType) servico = selectedType;
+    } else if (waLink.closest('.linktree-main')) {
+      posicao = 'linktree';
     } else if (waLink.closest('.services-section')) {
       posicao = 'servico';
     } else if (waLink.closest('.works-section')) {
