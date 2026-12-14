@@ -211,7 +211,7 @@ document.addEventListener('DOMContentLoaded', () => {
       location: 'Parede interna residencial',
       worktype: 'Efeito aço corten e acabamento decorativo',
       beforeImg: 'assets/fotos/obra-cimento-antes.webp?v=3',
-      afterImg: 'assets/fotos/obra-cimento-depois.webp?v=3'
+      afterImg: 'assets/fotos/obra-cimento-depois.webp?v=4'
     }
   };
 
